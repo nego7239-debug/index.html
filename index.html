@@ -90,7 +90,7 @@
         }
     </style>
 </head>
-<body class="h-screen w-screen flex flex-col overflow-hidden text-slate-800 antialiased select-none">
+<body class="h-screen h-[100dvh] w-screen flex flex-col overflow-hidden text-slate-800 antialiased select-none">
 
     <!-- Top Fixed App Header -->
     <header class="h-14 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white border-b border-sky-400/30 flex items-center justify-between px-4 sm:px-6 z-40 shrink-0 shadow-md">
@@ -126,10 +126,10 @@
     </header>
 
     <!-- Main Scrollable App Viewport -->
-    <main class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 pb-24 bg-gradient-to-br from-sky-100 via-blue-50 to-sky-200">
+    <main class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 pb-36 bg-gradient-to-br from-sky-100 via-blue-50 to-sky-200">
         
         <!-- Interactive Notebook Page Wrapper -->
-        <div class="max-w-5xl mx-auto bg-white text-slate-800 rounded-2xl shadow-xl border border-sky-200 overflow-hidden relative min-h-[85vh]">
+        <div class="max-w-5xl mx-auto bg-white text-slate-800 rounded-2xl shadow-xl border border-sky-200 overflow-hidden relative min-h-[85vh] mb-28">
             
             <!-- Spiral Binder Header Decoration (Top Spiral Rings) -->
             <div class="bg-sky-100 h-6 border-b border-sky-200 flex items-center justify-around px-4 opacity-80">
@@ -146,7 +146,7 @@
             </div>
 
             <!-- Page Content Inner Padding -->
-            <div class="p-4 sm:p-6">
+            <div class="p-4 sm:p-6 pb-20 sm:pb-24">
 
                 <!-- TAB 1: DASHBOARD GERAL -->
                 <section id="content-dashboard" class="space-y-6">
@@ -642,10 +642,12 @@
 
             </div>
         </div>
+        <!-- Bottom Spacer for Navigation Bar Clearance -->
+        <div class="h-28 sm:h-32 w-full shrink-0" aria-hidden="true"></div>
     </main>
 
     <!-- Fixed Bottom App Navigation Bar (Barra Fixa Estilo Aplicativo) -->
-    <nav class="fixed bottom-0 left-0 right-0 h-16 bg-slate-900 border-t border-slate-800 z-50 flex justify-around items-center px-1 text-slate-400 shadow-xl">
+    <nav class="fixed bottom-0 left-0 right-0 h-16 bg-slate-900 border-t border-slate-800 z-50 flex justify-around items-center px-1 text-slate-400 shadow-xl" style="padding-bottom: max(0.25rem, env(safe-area-inset-bottom));">
         <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item-active flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold transition">
             <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
             <span>Painel</span>
@@ -813,6 +815,8 @@
             if (activeNav) {
                 activeNav.className = 'nav-item-active flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold transition text-blue-400';
             }
+            const mainEl = document.querySelector('main');
+            if (mainEl) mainEl.scrollTop = 0;
 
             if (tab === 'dashboard') renderDashboard();
             if (tab === 'diagnostico') renderDiagnostico();
