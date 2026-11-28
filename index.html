@@ -718,36 +718,117 @@
             apiKey: ''
         };
 
-        function carregarDados() {
-            try {
-                const q = localStorage.getItem('enem_questoes');
-                const s = localStorage.getItem('enem_simulados');
-                const r = localStorage.getItem('enem_redacoes');
-                const m = localStorage.getItem('enem_metas');
-                const b = localStorage.getItem('enem_bancoQuestoes');
-                const k = localStorage.getItem('enem_apiKey');
-                
-                if (q) db.questoes = JSON.parse(q);
-                if (s) db.simulados = JSON.parse(s);
-                if (r) db.redacoes = JSON.parse(r);
-                if (m) db.metas = JSON.parse(m);
-                if (b) db.bancoQuestoes = JSON.parse(b);
-                if (k) db.apiKey = k;
-            } catch (e) {
-                console.error('Erro ao carregar dados do localStorage:', e);
-            }
-        }
-
+        
+        // Robust Storage Engine (localStorage + IndexedDB Dual-Layer)
         function salvarDados() {
             try {
+                const payload = JSON.stringify(db);
+                localStorage.setItem('enem_full_db', payload);
                 localStorage.setItem('enem_questoes', JSON.stringify(db.questoes || []));
                 localStorage.setItem('enem_simulados', JSON.stringify(db.simulados || []));
                 localStorage.setItem('enem_redacoes', JSON.stringify(db.redacoes || []));
                 localStorage.setItem('enem_metas', JSON.stringify(db.metas || []));
                 localStorage.setItem('enem_bancoQuestoes', JSON.stringify(db.bancoQuestoes || []));
                 if (db.apiKey) localStorage.setItem('enem_apiKey', db.apiKey);
+                
+                // Secondary IndexedDB Sync
+                salvarIDB(payload);
             } catch (e) {
-                console.error('Erro ao salvar dados no localStorage:', e);
+                console.error('Erro ao salvar no localStorage:', e);
+            }
+        }
+
+        function salvarIDB(jsonPayload) {
+            try {
+                const req = indexedDB.open('EnemAppDB_v1', 1);
+                req.onupgradeneeded = function(evt) {
+                    const idb = evt.target.result;
+                    if (!idb.objectStoreNames.contains('store')) {
+                        idb.createObjectStore('store');
+                    }
+                };
+                req.onsuccess = function(evt) {
+                    const idb = evt.target.result;
+                    const tx = idb.transaction('store', 'readwrite');
+                    tx.objectStore('store').put(jsonPayload, 'backup_payload');
+                };
+            } catch (err) {
+                console.error('Erro ao salvar no IndexedDB:', err);
+            }
+        }
+
+        function carregarDados() {
+            try {
+                let loaded = false;
+                const master = localStorage.getItem('enem_full_db');
+                if (master) {
+                    const parsed = JSON.parse(master);
+                    if (parsed && typeof parsed === 'object') {
+                        if (Array.isArray(parsed.questoes)) db.questoes = parsed.questoes;
+                        if (Array.isArray(parsed.simulados)) db.simulados = parsed.simulados;
+                        if (Array.isArray(parsed.redacoes)) db.redacoes = parsed.redacoes;
+                        if (Array.isArray(parsed.metas)) db.metas = parsed.metas;
+                        if (Array.isArray(parsed.bancoQuestoes)) db.bancoQuestoes = parsed.bancoQuestoes;
+                        if (parsed.apiKey) db.apiKey = parsed.apiKey;
+                        loaded = true;
+                    }
+                }
+
+                if (!loaded) {
+                    const q = localStorage.getItem('enem_questoes');
+                    const s = localStorage.getItem('enem_simulados');
+                    const r = localStorage.getItem('enem_redacoes');
+                    const m = localStorage.getItem('enem_metas');
+                    const b = localStorage.getItem('enem_bancoQuestoes');
+                    const k = localStorage.getItem('enem_apiKey');
+                    
+                    if (q) db.questoes = JSON.parse(q);
+                    if (s) db.simulados = JSON.parse(s);
+                    if (r) db.redacoes = JSON.parse(r);
+                    if (m) db.metas = JSON.parse(m);
+                    if (b) db.bancoQuestoes = JSON.parse(b);
+                    if (k) db.apiKey = k;
+                }
+
+                // Check IndexedDB fallback if db is empty
+                if (db.questoes.length === 0 && db.metas.length === 0) {
+                    carregarIDB();
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados do localStorage:', e);
+            }
+        }
+
+        function carregarIDB() {
+            try {
+                const req = indexedDB.open('EnemAppDB_v1', 1);
+                req.onsuccess = function(evt) {
+                    const idb = evt.target.result;
+                    if (!idb.objectStoreNames.contains('store')) return;
+                    const tx = idb.transaction('store', 'readonly');
+                    const getReq = tx.objectStore('store').get('backup_payload');
+                    getReq.onsuccess = function() {
+                        if (getReq.result) {
+                            const parsed = JSON.parse(getReq.result);
+                            if (parsed && typeof parsed === 'object') {
+                                db.questoes = parsed.questoes || db.questoes;
+                                db.simulados = parsed.simulados || db.simulados;
+                                db.redacoes = parsed.redacoes || db.redacoes;
+                                db.metas = parsed.metas || db.metas;
+                                db.bancoQuestoes = parsed.bancoQuestoes || db.bancoQuestoes;
+                                salvarDados();
+                                renderDashboard();
+                                renderQuadroAssuntos();
+                                renderQuestoes();
+                                renderSimulados();
+                                renderRedacoes();
+                                renderMetas();
+                            }
+                        }
+                    };
+                };
+            } catch (err) {
+                console.error('Erro ao ler do IndexedDB:', err);
             }
         }
 
@@ -771,13 +852,40 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
-                    const imported = JSON.parse(e.target.result);
-                    if (imported && (imported.questoes || imported.metas || Array.isArray(imported.questoes))) {
-                        db.questoes = imported.questoes || [];
-                        db.simulados = imported.simulados || [];
-                        db.redacoes = imported.redacoes || [];
-                        db.metas = imported.metas || [];
-                        db.bancoQuestoes = imported.bancoQuestoes || [];
+                    let imported = JSON.parse(e.target.result);
+                    
+                    // Normalize array wrapper [ {questoes:...} ]
+                    if (Array.isArray(imported) && imported.length === 1 && typeof imported[0] === 'object') {
+                        imported = imported[0];
+                    }
+
+                    let nQuestoes = [], nSimulados = [], nRedacoes = [], nMetas = [], nBanco = [];
+
+                    if (Array.isArray(imported)) {
+                        // Direct array of questions
+                        if (imported.length > 0 && (imported[0].materia || imported[0].total || imported[0].assunto)) {
+                            nQuestoes = imported;
+                        }
+                    } else if (imported && typeof imported === 'object') {
+                        if (imported.data && typeof imported.data === 'object') {
+                            imported = imported.data;
+                        }
+                        nQuestoes = imported.questoes || [];
+                        nSimulados = imported.simulados || [];
+                        nRedacoes = imported.redacoes || [];
+                        nMetas = imported.metas || [];
+                        nBanco = imported.bancoQuestoes || [];
+                    }
+
+                    const totalItems = nQuestoes.length + nSimulados.length + nRedacoes.length + nMetas.length + nBanco.length;
+
+                    if (totalItems > 0) {
+                        db.questoes = nQuestoes;
+                        db.simulados = nSimulados;
+                        db.redacoes = nRedacoes;
+                        db.metas = nMetas;
+                        db.bancoQuestoes = nBanco;
+                        
                         salvarDados();
                         renderDashboard();
                         renderQuadroAssuntos();
@@ -786,17 +894,20 @@
                         renderRedacoes();
                         renderMetas();
                         switchTab('dashboard');
-                        alert('🎉 Backup restaurado com sucesso! Seus registros e metas foram carregados!');
+                        alert('🎉 Backup restaurado com sucesso! (' + nQuestoes.length + ' baterias de questões e ' + nMetas.length + ' metas carregadas)');
                     } else {
-                        alert('❌ O arquivo selecionado não contém dados de backup válidos.');
+                        alert('❌ O arquivo selecionado não contém registros válidos de questões ou metas.');
                     }
                 } catch (err) {
                     console.error(err);
                     alert('❌ Erro ao ler o arquivo JSON de backup: ' + err.message);
+                } finally {
+                    event.target.value = '';
                 }
             };
             reader.readAsText(file);
         }
+
 
         function switchTab(tab) {
             const tabs = ['dashboard', 'diagnostico', 'banco', 'quadro', 'questoes', 'simulados', 'metas'];
