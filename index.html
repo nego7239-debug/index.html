@@ -716,9 +716,86 @@
             apiKey: ''
         };
 
-        // Timer Removed
+        function carregarDados() {
+            try {
+                const q = localStorage.getItem('enem_questoes');
+                const s = localStorage.getItem('enem_simulados');
+                const r = localStorage.getItem('enem_redacoes');
+                const m = localStorage.getItem('enem_metas');
+                const b = localStorage.getItem('enem_bancoQuestoes');
+                const k = localStorage.getItem('enem_apiKey');
+                
+                if (q) db.questoes = JSON.parse(q);
+                if (s) db.simulados = JSON.parse(s);
+                if (r) db.redacoes = JSON.parse(r);
+                if (m) db.metas = JSON.parse(m);
+                if (b) db.bancoQuestoes = JSON.parse(b);
+                if (k) db.apiKey = k;
+            } catch (e) {
+                console.error('Erro ao carregar dados do localStorage:', e);
+            }
+        }
 
-        // Navigation Switcher
+        function salvarDados() {
+            try {
+                localStorage.setItem('enem_questoes', JSON.stringify(db.questoes || []));
+                localStorage.setItem('enem_simulados', JSON.stringify(db.simulados || []));
+                localStorage.setItem('enem_redacoes', JSON.stringify(db.redacoes || []));
+                localStorage.setItem('enem_metas', JSON.stringify(db.metas || []));
+                localStorage.setItem('enem_bancoQuestoes', JSON.stringify(db.bancoQuestoes || []));
+                if (db.apiKey) localStorage.setItem('enem_apiKey', db.apiKey);
+            } catch (e) {
+                console.error('Erro ao salvar dados no localStorage:', e);
+            }
+        }
+
+        function exportBackup() {
+            const dataStr = JSON.stringify(db, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_estudos_enem_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('🎉 Backup exportado com sucesso! O arquivo .json foi baixado no seu dispositivo.');
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && (imported.questoes || imported.metas || Array.isArray(imported.questoes))) {
+                        db.questoes = imported.questoes || [];
+                        db.simulados = imported.simulados || [];
+                        db.redacoes = imported.redacoes || [];
+                        db.metas = imported.metas || [];
+                        db.bancoQuestoes = imported.bancoQuestoes || [];
+                        salvarDados();
+                        renderDashboard();
+                        renderQuadroAssuntos();
+                        renderQuestoes();
+                        renderSimulados();
+                        renderRedacoes();
+                        renderMetas();
+                        switchTab('dashboard');
+                        alert('🎉 Backup restaurado com sucesso! Seus registros e metas foram carregados!');
+                    } else {
+                        alert('❌ O arquivo selecionado não contém dados de backup válidos.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('❌ Erro ao ler o arquivo JSON de backup: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
         function switchTab(tab) {
             const tabs = ['dashboard', 'diagnostico', 'banco', 'quadro', 'questoes', 'simulados', 'metas'];
             tabs.forEach(t => {
@@ -747,46 +824,6 @@
         }
 
         // Backup Export / Import
-        function exportBackup() {
-            const dataStr = JSON.stringify(db, null, 2);
-            const blob = new Blob([dataStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `backup_estudos_enem_${new Date().toISOString().slice(0,10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            alert('🎉 Backup exportado com sucesso! Arquivo .json baixado.');
-        }
-
-        function importBackup(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (imported && (imported.questoes || imported.metas)) {
-                        db.questoes = imported.questoes || [];
-                        db.simulados = imported.simulados || [];
-                        db.redacoes = imported.redacoes || [];
-                        db.metas = imported.metas || [];
-                        db.bancoQuestoes = imported.bancoQuestoes || [];
-                        salvarDados();
-                        switchTab('dashboard');
-                        alert('✅ Backup restaurado com sucesso!');
-                    } else {
-                        alert('❌ Arquivo de backup inválido.');
-                    }
-                } catch (err) {
-                    alert('❌ Erro ao ler o arquivo JSON de backup.');
-                }
-            };
-            reader.readAsText(file);
-        }
-
         // Render Dashboard
         let chart1Instance = null, chart2Instance = null;
         
@@ -1558,6 +1595,20 @@
                 `;
             }).join('');
         }
+    
+        // Init App On Load
+        window.onload = function() {
+            carregarDados();
+            setTodayDate();
+            renderDashboard();
+            renderQuadroAssuntos();
+            renderQuestoes();
+            renderSimulados();
+            renderRedacoes();
+            renderMetas();
+            switchTab('dashboard');
+        };
+
     </script>
 
     <!-- Modal Matriz de Níveis (R1 a R5) -->
