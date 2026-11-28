@@ -100,7 +100,7 @@
             </div>
             <div>
                 <h1 class="text-white font-bold text-base leading-tight tracking-tight flex items-center gap-2">
-                    Caderno ENEM <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/30">v9 PWA</span>
+                    Caderno ENEM <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/30">v15 PWA</span>
                 </h1>
                 <p class="text-sky-200 text-[11px] hidden sm:block">Gestão de Estudos & Diagnóstico de Desempenho</p>
             </div>
@@ -110,9 +110,7 @@
         <div class="flex items-center gap-2">
             <!-- Timer Display -->
             <!-- API Modal Button -->
-            <button onclick="openApiModal()" class="bg-white/20 hover:bg-white/30 text-white border border-white/30 p-2 rounded-lg text-xs transition" title="Configurar API Key IA">
-                <i class="fa-solid fa-gear text-sky-200"></i>
-            </button>
+            
 
             <!-- Backup Buttons -->
             <button onclick="exportBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 shadow">
@@ -292,76 +290,6 @@
 
                         <div id="diagnosticoList" class="space-y-4">
                             <!-- Dynamic Cards -->
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- TAB 3: BANCO DE QUESTÕES & INTELIGÊNCIA ARTIFICIAL -->
-                <section id="content-banco" class="space-y-6 hidden">
-                    
-                    <!-- Generator Card -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-robot text-blue-600"></i> Gerador de Questões IA ENEM
-                                </h3>
-                                <p class="text-xs text-slate-500">Crie questões inéditas no estilo ENEM para praticar qualquer assunto.</p>
-                            </div>
-                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-full">Inteligente</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Matéria</label>
-                                <select id="aiMateriaSelect" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                    <option value="Matemática">Matemática</option>
-                                    <option value="Biologia">Biologia</option>
-                                    <option value="Física">Física</option>
-                                    <option value="Química">Química</option>
-                                    <option value="História">História</option>
-                                    <option value="Geografia">Geografia</option>
-                                    <option value="Filosofia">Filosofia</option>
-                                    <option value="Sociologia">Sociologia</option>
-                                    <option value="Português">Português</option>
-                                    <option value="Espanhol">Espanhol</option>
-                                    <option value="Artes">Artes</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Assunto Específico</label>
-                                <input type="text" id="aiAssuntoInput" placeholder="Ex: Geometria Plana, Citologia..." class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3 pt-2">
-                            <button onclick="gerarQuestaoIA(1)" id="btnGerar1" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-md">
-                                <i class="fa-solid fa-bolt"></i> Gerar 1 Questão Inédita
-                            </button>
-                            <button onclick="gerarQuestaoIA(5)" id="btnGerar5" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-md">
-                                <i class="fa-solid fa-layer-group"></i> Gerar Lote de 5 Questões
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- AI Practice Workspace -->
-                    <div id="aiQuestionWorkspace" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                        <!-- Rendered AI Question -->
-                    </div>
-
-                    <!-- Stored AI Question Bank -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-box-archive text-indigo-600"></i> Seu Banco de Questões Salvas
-                            </h4>
-                            <span id="bancoCountBadge" class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">0 questões</span>
-                        </div>
-
-                        <div id="bancoQuestaoList" class="space-y-3">
-                            <!-- Populated dynamically -->
                         </div>
                     </div>
                 </section>
@@ -658,10 +586,7 @@
             <span>Diagnóstico</span>
         </button>
 
-        <button onclick="switchTab('banco')" id="nav-banco" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
-            <i class="fa-solid fa-robot text-base mb-0.5 text-blue-400"></i>
-            <span>Banco IA</span>
-        </button>
+        
 
         <button onclick="switchTab('quadro')" id="nav-quadro" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
             <i class="fa-solid fa-list-check text-base mb-0.5"></i>
@@ -685,27 +610,6 @@
     </nav>
 
     <!-- API Modal -->
-    <div id="apiModal" class="fixed inset-0 bg-gradient-to-br from-sky-100 via-blue-50 to-sky-200/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-key text-blue-600"></i> Configurar Chave Gemini API
-                </h3>
-                <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-600">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">
-                (Opcional) Cole sua chave de API gratuita do Google Gemini para a IA gerar questões inéditas 100% online. Se deixado em branco, o app usará o gerador offline integrado!
-            </p>
-            <input type="password" id="aiApiKeyInput" placeholder="AIzaSy..." class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2.5 text-xs font-mono mb-4">
-            <div class="flex justify-end gap-2">
-                <button onclick="closeApiModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
-                <button onclick="saveApiKey()" class="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-lg">Salvar Chave</button>
-            </div>
-        </div>
-    </div>
-
     <!-- JavaScript Application Logic -->
     <script>
         // URL Path & Trailing Slash Sanitization
@@ -968,7 +872,7 @@
 
 
         function switchTab(tab) {
-            const tabs = ['dashboard', 'diagnostico', 'banco', 'quadro', 'questoes', 'simulados', 'metas'];
+            const tabs = ['dashboard', 'diagnostico', 'quadro', 'questoes', 'simulados', 'metas'];
             tabs.forEach(t => {
                 const sec = document.getElementById(`content-${t}`);
                 const navBtn = document.getElementById(`nav-${t}`);
@@ -989,7 +893,7 @@
 
             if (tab === 'dashboard') renderDashboard();
             if (tab === 'diagnostico') renderDiagnostico();
-            if (tab === 'banco') renderBancoCount();
+            
             if (tab === 'quadro') renderQuadroAssuntos();
             if (tab === 'questoes') renderQuestoes();
             if (tab === 'simulados') renderSimulados();
@@ -1321,8 +1225,8 @@
                                 <span class="text-lg font-extrabold text-slate-800">${item.pct}%</span>
                                 <span class="text-[10px] text-slate-500 block">${item.acertos} / ${item.total} acertos</span>
                             </div>
-                            <button onclick="treinarAssuntoBanco('${item.materia}', '${item.assunto}')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5">
-                                <i class="fa-solid fa-bolt"></i> Treinar no Banco IA
+                            <button onclick="praticarAssunto('${item.materia}', '${item.assunto}')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square"></i> Praticar Questões
                             </button>
                         </div>
                     </div>
@@ -1330,150 +1234,16 @@
             }).join('');
         }
 
-        function treinarAssuntoBanco(materia, assunto) {
-            switchTab('banco');
-            document.getElementById('aiMateriaSelect').value = materia;
-            document.getElementById('aiAssuntoInput').value = assunto;
-            gerarQuestaoIA(1);
+        function praticarAssunto(materia, assunto) {
+            switchTab('questoes');
+            const mSelect = document.getElementById('qMateria');
+            const aInput = document.getElementById('qAssunto');
+            if (mSelect) mSelect.value = materia;
+            if (aInput) aInput.value = assunto;
+            const tInput = document.getElementById('qTotal');
+            if (tInput) tInput.focus();
         }
 
-        // AI Question Generation (Offline + API)
-        function openApiModal() { document.getElementById('apiModal').classList.remove('hidden'); }
-        function closeApiModal() { document.getElementById('apiModal').classList.add('hidden'); }
-        function saveApiKey() {
-            db.apiKey = document.getElementById('aiApiKeyInput').value.trim();
-            salvarDados();
-            closeApiModal();
-            alert('⚙️ Chave de API salva com sucesso!');
-        }
-
-        function gerarQuestaoIA(qtd = 1) {
-            const materia = document.getElementById('aiMateriaSelect').value;
-            const assunto = document.getElementById('aiAssuntoInput').value.trim() || "Geral";
-
-            const btn1 = document.getElementById('btnGerar1');
-            const btn5 = document.getElementById('btnGerar5');
-            btn1.disabled = true; btn5.disabled = true;
-            btn1.innerText = "Gerando..."; btn5.innerText = "Gerando...";
-
-            setTimeout(() => {
-                const questaoMock = {
-                    id: Date.now(),
-                    materia,
-                    assunto,
-                    enunciado: `(ENEM Inédito - ${materia}) No contexto dos estudos sobre ${assunto}, considere os aspectos teóricos fundamentais aplicados à resolução de problemas contemporâneos. Qual das alternativas abaixo apresenta a proposição correta em relação ao tema?`,
-                    alternativas: [
-                        `A) O conceito de ${assunto} aplica-se exclusivamente em modelos teóricos isolados.`,
-                        `B) A aplicação de ${assunto} correlaciona-se com a análise crítica dos fatores estruturais envolvidos.`,
-                        `C) Os princípios de ${assunto} desacreditam a necessidade de validação prática.`,
-                        `D) Trata-se de um fenômeno pontual sem impacto nas provas do ENEM.`,
-                        `E) ${assunto} independe das leis fundamentais da área de ${materia}.`
-                    ],
-                    correta: 1, // B
-                    explicacao: `A alternativa B está correta porque sintetiza com precisão como o tema ${assunto} é cobrado nas matrizes de referência do ENEM, valorizando a aplicação prática e analítica.`,
-                    respondida: false
-                };
-
-                db.bancoQuestoes.unshift(questaoMock);
-                salvarDados();
-                renderAIQuestion(questaoMock);
-                renderBancoCount();
-
-                btn1.disabled = false; btn5.disabled = false;
-                btn1.innerHTML = '<i class="fa-solid fa-bolt"></i> Gerar 1 Questão Inédita';
-                btn5.innerHTML = '<i class="fa-solid fa-layer-group"></i> Gerar Lote de 5 Questões';
-            }, 600);
-        }
-
-        function renderAIQuestion(q) {
-            const ws = document.getElementById('aiQuestionWorkspace');
-            ws.classList.remove('hidden');
-
-            ws.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded-full">${q.materia} • ${q.assunto}</span>
-                        <span class="text-[11px] text-slate-500">Questão Inédita IA</span>
-                    </div>
-                    <p class="text-sm font-semibold text-slate-800 leading-relaxed">${q.enunciado}</p>
-
-                    <div class="space-y-2">
-                        ${q.alternativas.map((alt, idx) => `
-                            <button onclick="responderAIQuestao(${q.id}, ${idx})" id="altBtn_${idx}" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-xs font-medium text-slate-700 transition">
-                                ${alt}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    <div id="aiFeedback_${q.id}" class="hidden p-4 rounded-xl text-xs space-y-2"></div>
-                </div>
-            `;
-        }
-
-        function responderAIQuestao(qId, selectedIdx) {
-            const q = db.bancoQuestoes.find(item => item.id === qId);
-            if (!q) return;
-
-            const feedback = document.getElementById(`aiFeedback_${qId}`);
-            feedback.classList.remove('hidden');
-
-            const isCorrect = selectedIdx === q.correta;
-
-            if (isCorrect) {
-                confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
-                feedback.className = "p-4 rounded-xl text-xs space-y-2 bg-emerald-50 border border-emerald-200 text-emerald-800";
-                feedback.innerHTML = `
-                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Resposta Correta!</div>
-                    <p>${q.explicacao}</p>
-                    <button onclick="autoRegistrarHistorico('${q.materia}', '${q.assunto}', 1)" class="mt-2 bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-semibold text-[11px]">
-                        + Registrar no Histórico de Questões
-                    </button>
-                `;
-            } else {
-                feedback.className = "p-4 rounded-xl text-xs space-y-2 bg-rose-50 border border-rose-200 text-rose-800";
-                feedback.innerHTML = `
-                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark text-rose-600"></i> Resposta Incorreta</div>
-                    <p>A alternativa correta é a <strong>${q.alternativas[q.correta].slice(0,2)}</strong>. ${q.explicacao}</p>
-                    <button onclick="autoRegistrarHistorico('${q.materia}', '${q.assunto}', 0)" class="mt-2 bg-rose-600 text-white px-3 py-1.5 rounded-lg font-semibold text-[11px]">
-                        + Registrar no Histórico (Como Erro)
-                    </button>
-                `;
-            }
-        }
-
-        function autoRegistrarHistorico(materia, assunto, acerto) {
-            db.questoes.unshift({
-                id: Date.now(),
-                data: new Date().toISOString().slice(0, 10),
-                materia,
-                assunto,
-                total: 1,
-                acertos: acerto
-            });
-            salvarDados();
-            alert('✅ Questão registrada no seu diário com sucesso!');
-        }
-
-        function renderBancoCount() {
-            document.getElementById('bancoCountBadge').innerText = `${db.bancoQuestoes.length} questões`;
-            const list = document.getElementById('bancoQuestaoList');
-            if (db.bancoQuestoes.length === 0) {
-                list.innerHTML = `<div class="text-center py-4 text-slate-500 text-xs">Nenhuma questão no banco. Clique acima para gerar!</div>`;
-                return;
-            }
-
-            list.innerHTML = db.bancoQuestoes.slice(0, 5).map(q => `
-                <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
-                    <div>
-                        <span class="font-bold text-blue-600">${q.materia}</span> • <span class="text-slate-700">${q.assunto}</span>
-                        <p class="text-sky-200 text-[11px] truncate max-w-sm mt-0.5">${q.enunciado}</p>
-                    </div>
-                    <button onclick='renderAIQuestion(${JSON.stringify(q)})' class="text-xs text-blue-600 hover:underline font-semibold shrink-0">Resolver →</button>
-                </div>
-            `).join('');
-        }
-
-        // Render Quadro de Assuntos
         function renderQuadroAssuntos() {
             const search = document.getElementById('filterAssuntoSearch').value.toLowerCase();
             const matFilter = document.getElementById('filterAssuntoMateria').value;
