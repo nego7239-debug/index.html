@@ -708,6 +708,16 @@
 
     <!-- JavaScript Application Logic -->
     <script>
+        // URL Path & Trailing Slash Sanitization
+        (function sanitizeURL() {
+            try {
+                if (window.location.pathname.endsWith('/index.html/')) {
+                    const cleanURL = window.location.href.replace('/index.html/', '/index.html');
+                    window.history.replaceState(null, '', cleanURL);
+                }
+            } catch(e) {}
+        })();
+
         // Data Store
         let db = {
             questoes: [],
@@ -718,23 +728,30 @@
             apiKey: ''
         };
 
-        
-        // Robust Storage Engine (localStorage + IndexedDB Dual-Layer)
+        // Ultra-Robust Multi-Tier Storage Engine (localStorage + sessionStorage + IndexedDB)
         function salvarDados() {
             try {
                 const payload = JSON.stringify(db);
-                localStorage.setItem('enem_full_db', payload);
-                localStorage.setItem('enem_questoes', JSON.stringify(db.questoes || []));
-                localStorage.setItem('enem_simulados', JSON.stringify(db.simulados || []));
-                localStorage.setItem('enem_redacoes', JSON.stringify(db.redacoes || []));
-                localStorage.setItem('enem_metas', JSON.stringify(db.metas || []));
-                localStorage.setItem('enem_bancoQuestoes', JSON.stringify(db.bancoQuestoes || []));
-                if (db.apiKey) localStorage.setItem('enem_apiKey', db.apiKey);
                 
-                // Secondary IndexedDB Sync
+                // Tier 1: Unified Key in localStorage & sessionStorage
+                try { localStorage.setItem('enem_full_db', payload); } catch(e){}
+                try { sessionStorage.setItem('enem_full_db', payload); } catch(e){}
+
+                // Tier 2: Individual Category Keys (for backward & forward compatibility)
+                try { localStorage.setItem('enem_questoes', JSON.stringify(db.questoes || [])); } catch(e){}
+                try { localStorage.setItem('enem_simulados', JSON.stringify(db.simulados || [])); } catch(e){}
+                try { localStorage.setItem('enem_redacoes', JSON.stringify(db.redacoes || [])); } catch(e){}
+                try { localStorage.setItem('enem_metas', JSON.stringify(db.metas || [])); } catch(e){}
+                try { localStorage.setItem('enem_bancoQuestoes', JSON.stringify(db.bancoQuestoes || [])); } catch(e){}
+                if (db.apiKey) { try { localStorage.setItem('enem_apiKey', db.apiKey); } catch(e){} }
+
+                try { sessionStorage.setItem('enem_questoes', JSON.stringify(db.questoes || [])); } catch(e){}
+                try { sessionStorage.setItem('enem_metas', JSON.stringify(db.metas || [])); } catch(e){}
+
+                // Tier 3: Async IndexedDB Sync
                 salvarIDB(payload);
             } catch (e) {
-                console.error('Erro ao salvar no localStorage:', e);
+                console.error('Erro ao salvar dados:', e);
             }
         }
 
@@ -759,43 +776,83 @@
 
         function carregarDados() {
             try {
-                let loaded = false;
-                const master = localStorage.getItem('enem_full_db');
-                if (master) {
-                    const parsed = JSON.parse(master);
-                    if (parsed && typeof parsed === 'object') {
-                        if (Array.isArray(parsed.questoes)) db.questoes = parsed.questoes;
-                        if (Array.isArray(parsed.simulados)) db.simulados = parsed.simulados;
-                        if (Array.isArray(parsed.redacoes)) db.redacoes = parsed.redacoes;
-                        if (Array.isArray(parsed.metas)) db.metas = parsed.metas;
-                        if (Array.isArray(parsed.bancoQuestoes)) db.bancoQuestoes = parsed.bancoQuestoes;
-                        if (parsed.apiKey) db.apiKey = parsed.apiKey;
-                        loaded = true;
-                    }
+                let candidateQuestoes = [];
+                let candidateSimulados = [];
+                let candidateRedacoes = [];
+                let candidateMetas = [];
+                let candidateBanco = [];
+                let candidateApiKey = '';
+
+                // Helper to keep whichever candidate array has more elements
+                function updateCandidates(q, s, r, m, b, k) {
+                    if (Array.isArray(q) && q.length >= candidateQuestoes.length) candidateQuestoes = q;
+                    if (Array.isArray(s) && s.length >= candidateSimulados.length) candidateSimulados = s;
+                    if (Array.isArray(r) && r.length >= candidateRedacoes.length) candidateRedacoes = r;
+                    if (Array.isArray(m) && m.length >= candidateMetas.length) candidateMetas = m;
+                    if (Array.isArray(b) && b.length >= candidateBanco.length) candidateBanco = b;
+                    if (k && !candidateApiKey) candidateApiKey = k;
                 }
 
-                if (!loaded) {
+                // 1. Check localStorage enem_full_db
+                try {
+                    const master = localStorage.getItem('enem_full_db');
+                    if (master) {
+                        const p = JSON.parse(master);
+                        if (p && typeof p === 'object') {
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                        }
+                    }
+                } catch(e) {}
+
+                // 2. Check localStorage individual keys
+                try {
                     const q = localStorage.getItem('enem_questoes');
                     const s = localStorage.getItem('enem_simulados');
                     const r = localStorage.getItem('enem_redacoes');
                     const m = localStorage.getItem('enem_metas');
                     const b = localStorage.getItem('enem_bancoQuestoes');
                     const k = localStorage.getItem('enem_apiKey');
-                    
-                    if (q) db.questoes = JSON.parse(q);
-                    if (s) db.simulados = JSON.parse(s);
-                    if (r) db.redacoes = JSON.parse(r);
-                    if (m) db.metas = JSON.parse(m);
-                    if (b) db.bancoQuestoes = JSON.parse(b);
-                    if (k) db.apiKey = k;
-                }
+                    updateCandidates(
+                        q ? JSON.parse(q) : null,
+                        s ? JSON.parse(s) : null,
+                        r ? JSON.parse(r) : null,
+                        m ? JSON.parse(m) : null,
+                        b ? JSON.parse(b) : null,
+                        k
+                    );
+                } catch(e) {}
 
-                // Check IndexedDB fallback if db is empty
+                // 3. Check sessionStorage enem_full_db & individual keys
+                try {
+                    const sessMaster = sessionStorage.getItem('enem_full_db');
+                    if (sessMaster) {
+                        const p = JSON.parse(sessMaster);
+                        if (p && typeof p === 'object') {
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                        }
+                    }
+                    const sq = sessionStorage.getItem('enem_questoes');
+                    const sm = sessionStorage.getItem('enem_metas');
+                    updateCandidates(sq ? JSON.parse(sq) : null, null, null, sm ? JSON.parse(sm) : null, null, null);
+                } catch(e) {}
+
+                // Assign selected candidate arrays to db
+                db.questoes = candidateQuestoes;
+                db.simulados = candidateSimulados;
+                db.redacoes = candidateRedacoes;
+                db.metas = candidateMetas;
+                db.bancoQuestoes = candidateBanco;
+                if (candidateApiKey) db.apiKey = candidateApiKey;
+
+                // 4. Check IndexedDB if still empty
                 if (db.questoes.length === 0 && db.metas.length === 0) {
                     carregarIDB();
+                } else {
+                    // Re-sync all layers immediately with loaded candidates
+                    salvarDados();
                 }
             } catch (e) {
-                console.error('Erro ao carregar dados do localStorage:', e);
+                console.error('Erro ao carregar dados:', e);
             }
         }
 
@@ -811,11 +868,12 @@
                         if (getReq.result) {
                             const parsed = JSON.parse(getReq.result);
                             if (parsed && typeof parsed === 'object') {
-                                db.questoes = parsed.questoes || db.questoes;
-                                db.simulados = parsed.simulados || db.simulados;
-                                db.redacoes = parsed.redacoes || db.redacoes;
-                                db.metas = parsed.metas || db.metas;
-                                db.bancoQuestoes = parsed.bancoQuestoes || db.bancoQuestoes;
+                                if (Array.isArray(parsed.questoes) && parsed.questoes.length > db.questoes.length) db.questoes = parsed.questoes;
+                                if (Array.isArray(parsed.simulados) && parsed.simulados.length > db.simulados.length) db.simulados = parsed.simulados;
+                                if (Array.isArray(parsed.redacoes) && parsed.redacoes.length > db.redacoes.length) db.redacoes = parsed.redacoes;
+                                if (Array.isArray(parsed.metas) && parsed.metas.length > db.metas.length) db.metas = parsed.metas;
+                                if (Array.isArray(parsed.bancoQuestoes) && parsed.bancoQuestoes.length > db.bancoQuestoes.length) db.bancoQuestoes = parsed.bancoQuestoes;
+                                if (parsed.apiKey) db.apiKey = parsed.apiKey;
                                 salvarDados();
                                 renderDashboard();
                                 renderQuadroAssuntos();
@@ -1712,6 +1770,22 @@
         }
     
         // Init App On Load
+        // Immediate Execution on Script Load
+        carregarDados();
+
+        // Execution on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDados();
+            setTodayDate();
+            renderDashboard();
+            renderQuadroAssuntos();
+            renderQuestoes();
+            renderSimulados();
+            renderRedacoes();
+            renderMetas();
+        });
+
+        // Execution on Window Load
         window.onload = function() {
             carregarDados();
             setTodayDate();
@@ -1723,7 +1797,6 @@
             renderMetas();
             switchTab('dashboard');
         };
-
     </script>
 
     <!-- Modal Matriz de Níveis (R1 a R5) -->
