@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cronograma & Caderno Interativo ENEM - v9</title>
+    <title>Caderno & Cronograma de Estudos ENEM</title>
     <!-- Manifest & PWA Meta -->
-    <meta name="theme-color" content="#0284c7">
+    <meta name="theme-color" content="#2563eb">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Estudos ENEM">
@@ -31,11 +31,6 @@
                             600: '#1d4ed8',
                             700: '#1e40af',
                             800: '#1e3a8a',
-                        },
-                        notebook: {
-                            page: '#faf9f6',
-                            line: '#e2e8f0',
-                            cover: '#1e293b'
                         }
                     }
                 }
@@ -43,80 +38,74 @@
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+        
         body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #e0f2fe;
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f1f5f9;
         }
         .handwritten { font-family: 'Caveat', cursive; }
         
-        /* Fast custom app scrollbar */
+        /* Custom App Scrollbar */
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f0f9ff;
+            background: rgba(226, 232, 240, 0.6);
             border-radius: 8px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #0284c7;
+            background: #94a3b8;
             border-radius: 9999px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #0369a1;
+            background: #64748b;
         }
 
-        /* Spiral Binder Ring Visual Styling */
-        .spiral-binding {
-            background-image: radial-gradient(circle, #64748b 30%, transparent 31%);
-            background-size: 16px 16px;
-            background-repeat: repeat-x;
-        }
-        
-        .tab-btn.active {
-            border-bottom-color: #3b82f6;
-            color: #3b82f6;
-            font-weight: 700;
-        }
-
-        .nav-item-active {
-            color: #3b82f6;
-            transform: translateY(-2px);
-        }
-        
+        /* Hexagon Level Badge */
         .hexagon-badge {
             clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
         }
+
+        /* Nav Item Elevation */
+        .nav-item-active {
+            color: #3b82f6 !important;
+            font-weight: 700;
+        }
+
+        /* Smooth Card Hover */
+        .card-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
     </style>
 </head>
-<body class="h-screen h-[100dvh] w-screen flex flex-col overflow-hidden text-slate-800 antialiased select-none">
+<body class="h-screen w-screen flex flex-col overflow-hidden text-slate-800 antialiased select-none bg-slate-100">
 
     <!-- Top Fixed App Header -->
-    <header class="h-14 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white border-b border-sky-400/30 flex items-center justify-between px-4 sm:px-6 z-40 shrink-0 shadow-md">
+    <header class="h-14 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white border-b border-blue-500/30 flex items-center justify-between px-4 sm:px-6 z-40 shrink-0 shadow-md">
         <div class="flex items-center gap-3">
-            <div class="bg-gradient-to-tr from-blue-600 to-indigo-500 text-white w-9 h-9 rounded-xl flex items-center justify-center font-extrabold shadow-lg shadow-blue-500/30">
-                <i class="fa-solid fa-book-bookmark text-base"></i>
+            <div class="bg-white/10 border border-white/20 text-white w-9 h-9 rounded-xl flex items-center justify-center font-extrabold shadow-inner">
+                <i class="fa-solid fa-book-bookmark text-base text-sky-200"></i>
             </div>
             <div>
-                <h1 class="text-white font-bold text-base leading-tight tracking-tight flex items-center gap-2">
-                    Caderno ENEM <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/30">v15 PWA</span>
+                <h1 class="text-white font-extrabold text-base leading-tight tracking-tight flex items-center gap-2">
+                    Caderno ENEM <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/30">v17 PWA</span>
                 </h1>
                 <p class="text-sky-200 text-[11px] hidden sm:block">Gestão de Estudos & Diagnóstico de Desempenho</p>
             </div>
         </div>
 
-        <!-- Timer & Backup Controls -->
+        <!-- Backup Controls -->
         <div class="flex items-center gap-2">
-            <!-- Timer Display -->
-            <!-- API Modal Button -->
-            
-
-            <!-- Backup Buttons -->
-            <button onclick="exportBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 shadow">
-                <i class="fa-solid fa-download"></i> <span class="hidden md:inline">Backup</span>
+            <button onclick="exportBackup()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-download"></i> <span class="hidden md:inline">Baixar Backup</span>
             </button>
-            <label class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition flex items-center gap-1 shadow">
+            <label class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 shadow">
                 <i class="fa-solid fa-upload"></i> <span class="hidden md:inline">Restaurar</span>
                 <input type="file" id="importFileInput" accept=".json" onchange="importBackup(event)" class="hidden">
             </label>
@@ -124,120 +113,157 @@
     </header>
 
     <!-- Main Scrollable App Viewport -->
-    <main class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 pb-36 bg-gradient-to-br from-sky-100 via-blue-50 to-sky-200">
+    <main class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 pb-28 bg-gradient-to-br from-slate-100 via-sky-50 to-indigo-50">
         
         <!-- Interactive Notebook Page Wrapper -->
-        <div class="max-w-5xl mx-auto bg-white text-slate-800 rounded-2xl shadow-xl border border-sky-200 overflow-hidden relative min-h-[85vh] mb-28">
+        <div class="max-w-5xl mx-auto bg-white text-slate-800 rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden relative min-h-[85vh]">
             
             <!-- Spiral Binder Header Decoration (Top Spiral Rings) -->
-            <div class="bg-sky-100 h-6 border-b border-sky-200 flex items-center justify-around px-4 opacity-80">
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
-                <div class="w-3 h-3 rounded-full bg-sky-400/60 shadow-inner"></div>
+            <div class="bg-gradient-to-r from-slate-200 via-sky-100 to-slate-200 h-7 border-b border-sky-200 flex items-center justify-around px-4 opacity-90">
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-slate-400 border border-slate-500/40 shadow-inner"></div>
             </div>
 
             <!-- Page Content Inner Padding -->
-            <div class="p-4 sm:p-6 pb-20 sm:pb-24">
+            <div class="p-4 sm:p-6 lg:p-8 space-y-6">
 
                 <!-- TAB 1: DASHBOARD GERAL -->
                 <section id="content-dashboard" class="space-y-6">
                     
-                    <!-- Top Notebook Header (Inspired by Image GS27pzdWAAE6RBI.jpg) -->
-                    <div id="userLevelCard" class="bg-white p-5 rounded-xl border border-sky-100 shadow-md flex flex-col md:flex-row md:items-start justify-between gap-4">
-                        <div class="flex items-start md:items-center gap-4 flex-1">
+                    <!-- Top Student Level Banner -->
+                    <div id="userLevelCard" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl shadow-xl border border-indigo-900/50 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+                        <div class="flex items-start md:items-center gap-5 flex-1 z-10">
                             <!-- Hexagon Level Badge -->
-                            <div id="levelBadgeHex" onclick="openNiveisModal()" title="Clique para ver a Matriz R1-R5" class="hexagon-badge cursor-pointer transition transform hover:scale-105 bg-gradient-to-tr from-amber-500 to-yellow-500 text-white w-16 h-16 flex flex-col items-center justify-center shadow-lg font-extrabold shrink-0">
-                                <span class="text-[9px] tracking-widest uppercase opacity-90">Nível</span>
-                                <span id="levelBadgeCode" class="text-lg leading-none">R2</span>
+                            <div id="levelBadgeHex" onclick="openNiveisModal()" title="Clique para ver a Matriz R1-R5" class="hexagon-badge cursor-pointer transition-transform transform hover:scale-110 bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-500 text-slate-950 w-20 h-20 flex flex-col items-center justify-center shadow-lg font-black shrink-0 border-2 border-amber-300">
+                                <span class="text-[9px] tracking-widest uppercase opacity-80 font-bold">Nível</span>
+                                <span id="levelBadgeCode" class="text-2xl leading-none font-black">R2</span>
                             </div>
-                            <div class="flex-1">
+                            <div class="flex-1 space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span id="notebookTodayDate" class="text-xs font-medium text-slate-600">Sex., 27/11/2026</span>
-                                    <span id="levelTitle" class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">R2 - Intermediário</span>
-                                    <button onclick="openNiveisModal()" class="text-xs text-blue-600 hover:text-blue-800 hover:underline font-semibold flex items-center gap-1">
+                                    <span id="notebookTodayDate" class="text-xs font-semibold text-sky-200">Hoje</span>
+                                    <span id="levelTitle" class="text-xs font-bold text-amber-300 bg-amber-500/20 border border-amber-400/30 px-3 py-0.5 rounded-full">R2 - Intermediário</span>
+                                    <button onclick="openNiveisModal()" class="text-xs text-sky-300 hover:text-white hover:underline font-semibold flex items-center gap-1">
                                         <i class="fa-solid fa-circle-info"></i> Ver Matriz R1-R5
                                     </button>
                                 </div>
-                                <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Diagnóstico de Nível & Desempenho</h2>
-                                <p id="levelDesc" class="text-xs text-slate-600 mt-1 font-medium leading-relaxed">
+                                <h2 class="text-xl font-black tracking-tight text-white">Diagnóstico de Nível & Desempenho</h2>
+                                <p id="levelDesc" class="text-xs text-slate-300 font-normal leading-relaxed">
                                     Já viu boa parte do conteúdo, mas ainda tem lacunas e trava na hora de resolver questões.
                                 </p>
-                                <div id="levelEstrategiaBox" class="mt-2.5 text-xs border p-3 rounded-xl flex items-start gap-2.5 shadow-sm bg-amber-50/70 border-amber-200 text-amber-950">
-                                    <i id="levelEstrategiaIcon" class="fa-solid fa-bullseye text-sm mt-0.5 shrink-0 text-amber-600"></i>
+                                <div id="levelEstrategiaBox" class="mt-3 text-xs border p-3 rounded-xl flex items-start gap-2.5 bg-indigo-950/80 border-indigo-800/80 text-sky-100">
+                                    <i id="levelEstrategiaIcon" class="fa-solid fa-bullseye text-amber-400 text-sm mt-0.5 shrink-0"></i>
                                     <div>
-                                        <strong class="font-bold text-slate-900">Estratégia Recomendada para Simulados:</strong>
-                                        <span id="levelEstrategia" class="ml-1">Simulados de dificuldade leve a moderada, voltados para consolidar a base e praticar o formato de prova.</span>
+                                        <strong class="font-bold text-amber-300">Estratégia Recomendada para Simulados:</strong>
+                                        <span id="levelEstrategia" class="ml-1 text-slate-200">Simulados de dificuldade leve a moderada, voltados para consolidar a base e praticar o formato de prova.</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Mini Stats Summary Cards -->
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-center">
-                                <span class="text-[10px] font-semibold text-slate-500 uppercase block">Total Questões</span>
-                                <span id="dashTotalQuestoes" class="text-lg font-bold text-slate-800">0</span>
+                    <!-- Top 4 KPI Summary Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm card-hover flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-list-check"></i>
                             </div>
-                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-center">
-                                <span class="text-[10px] font-semibold text-slate-500 uppercase block">Aproveitamento</span>
-                                <span id="dashPercentAcertos" class="text-lg font-bold text-blue-600">0%</span>
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase block">Total Questões</span>
+                                <span id="dashTotalQuestoes" class="text-2xl font-black text-slate-900">0</span>
                             </div>
-                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-center col-span-2 sm:col-span-1">
-                                <span class="text-[10px] font-semibold text-slate-500 uppercase block">Redações</span>
-                                <span id="dashTotalRedacoes" class="text-lg font-bold text-indigo-600">0</span>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm card-hover flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase block">Aproveitamento</span>
+                                <span id="dashPercentAcertos" class="text-2xl font-black text-emerald-600">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm card-hover flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase block">Simulados</span>
+                                <span id="dashTotalSimulados" class="text-2xl font-black text-indigo-600">0</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm card-hover flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold shrink-0">
+                                <i class="fa-solid fa-file-pen"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase block">Redações</span>
+                                <span id="dashTotalRedacoes" class="text-2xl font-black text-rose-600">0</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Quality Diagnosis Card -->
-                    <div id="qualityCard" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+                    <div id="qualityCard" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-4">
                         <div id="qualityBadge" class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold shrink-0">
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i class="fa-solid fa-gauge-high"></i>
                         </div>
                         <div class="flex-1 text-center sm:text-left">
                             <div class="flex items-center justify-center sm:justify-start gap-2">
                                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status Geral</span>
-                                <span id="qualityTitle" class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700">Calculando...</span>
+                                <span id="qualityTitle" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-700">Calculando...</span>
                             </div>
-                            <h3 class="text-lg font-bold text-slate-800 mt-0.5" id="qualitySubtitle">Diagnóstico Inicial de Estudos</h3>
-                            <p class="text-xs text-slate-500 mt-1" id="qualityDesc">Registre suas questões para calcular o termômetro de aprendizado.</p>
+                            <h3 class="text-base font-bold text-slate-900 mt-1" id="qualitySubtitle">Diagnóstico Inicial de Estudos</h3>
+                            <p class="text-xs text-slate-600 mt-0.5" id="qualityDesc">Registre suas questões para calcular o termômetro de aprendizado.</p>
                         </div>
                     </div>
 
-                    <!-- Charts Grid -->
+                    <!-- Charts Grid (2x2) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <h4 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-chart-bar text-blue-600"></i> Desempenho por Matéria
                             </h4>
-                            <div class="h-60">
+                            <div class="h-64">
                                 <canvas id="chartMaterias"></canvas>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <h4 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-chart-pie text-emerald-600"></i> Acertos vs Erros Globais
                             </h4>
-                            <div class="h-60 flex items-center justify-center">
+                            <div class="h-64 flex items-center justify-center">
                                 <canvas id="chartProporcao"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm md:col-span-2">
+                            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-indigo-600"></i> Evolução dos Simulados (/180 Questoes)
+                            </h4>
+                            <div class="h-60">
+                                <canvas id="chartSimuladosDash"></canvas>
                             </div>
                         </div>
                     </div>
 
                     <!-- Top Studied Topics Summary -->
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
                             <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                                 <i class="fa-solid fa-fire text-amber-500"></i> Tópicos Mais Treinados
                             </h4>
-                            <button onclick="switchTab('quadro')" class="text-xs text-blue-600 hover:underline font-semibold">Ver todos →</button>
+                            <button onclick="switchTab('quadro')" class="text-xs text-blue-600 hover:text-blue-800 hover:underline font-semibold">Ver todos →</button>
                         </div>
                         <div id="dashTopAssuntosList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                             <!-- Populated dynamically -->
@@ -246,95 +272,87 @@
                 </section>
 
 
-                <!-- TAB 2: DIAGNÓSTICO E TÓPICOS A MELHORAR (NEW!) -->
+                <!-- TAB 2: DIAGNÓSTICO E TÓPICOS A MELHORAR -->
                 <section id="content-diagnostico" class="space-y-6 hidden">
-                    
-                    <!-- Header Banner -->
-                    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-blue-800 relative overflow-hidden">
-                        <div class="relative z-10">
-                            <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-800 border border-rose-300 text-xs font-semibold px-3 py-1 rounded-full border border-rose-500/30 mb-2">
-                                <i class="fa-solid fa-triangle-exclamation"></i> Diagnóstico Inteligente
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Diagnóstico Dinâmico de Tópicos
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Identifique os assuntos que precisam de reforço prioritário</p>
                             </div>
-                            <h2 class="text-2xl font-extrabold tracking-tight">Tópicos que Você Precisa Melhorar</h2>
-                            <p class="text-xs text-slate-100 mt-1 max-w-xl leading-relaxed">
-                                O sistema analisa todas as suas questões resolvidas e classifica os assuntos com menor rendimento para você focar seu tempo de revisão onde mais precisa!
-                            </p>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full border border-slate-200">
+                                    <span id="diagTotalTopicos">0</span> tópicos analisados
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Summary Filter Pills -->
+                        <div class="grid grid-cols-3 gap-3 pt-2">
+                            <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl text-center">
+                                <span class="text-[10px] font-bold text-rose-700 uppercase block">🔴 Atenção Crítica (<60%)</span>
+                                <span id="diagTopicosCriticos" class="text-xl font-black text-rose-800">0</span>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-center">
+                                <span class="text-[10px] font-bold text-amber-700 uppercase block">🟡 Em Reforço (60-75%)</span>
+                                <span id="diagTopicosAtencao" class="text-xl font-black text-amber-800">0</span>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center">
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block">🟢 Dominados (>75%)</span>
+                                <span id="diagTopicosDominados" class="text-xl font-black text-emerald-800">0</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Summary Chips -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-                            <span class="text-[10px] font-semibold text-slate-500 uppercase">Tópicos Mapeados</span>
-                            <span id="diagTotalTopicos" class="text-xl font-bold text-slate-800 block mt-0.5">0</span>
-                        </div>
-                        <div class="bg-rose-50 p-3.5 rounded-xl border border-rose-200 shadow-sm">
-                            <span class="text-[10px] font-semibold text-rose-600 uppercase">Atenção Crítica (&lt;60%)</span>
-                            <span id="diagTopicosCriticos" class="text-xl font-bold text-rose-700 block mt-0.5">0</span>
-                        </div>
-                        <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 shadow-sm">
-                            <span class="text-[10px] font-semibold text-amber-600 uppercase">Em Reforço (60-75%)</span>
-                            <span id="diagTopicosAtencao" class="text-xl font-bold text-amber-700 block mt-0.5">0</span>
-                        </div>
-                        <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 shadow-sm">
-                            <span class="text-[10px] font-semibold text-emerald-600 uppercase">Dominados (&gt;75%)</span>
-                            <span id="diagTopicosDominados" class="text-xl font-bold text-emerald-700 block mt-0.5">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Critical Attention List -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-bullseye text-rose-500"></i> Foco Prioritário de Revisão
-                        </h3>
-
-                        <div id="diagnosticoList" class="space-y-4">
-                            <!-- Dynamic Cards -->
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- TAB 4: QUADRO DE ASSUNTOS -->
-                <section id="content-quadro" class="space-y-6 hidden">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-blue-600"></i> Quadro Dinâmico de Assuntos
-                            </h3>
-                            <p class="text-xs text-slate-500">Acompanhe seu progresso por tópicos cadastrados nas questões.</p>
-                        </div>
-                        
-                        <div class="flex flex-wrap items-center gap-3">
-                            <input type="text" id="filterAssuntoSearch" onkeyup="renderQuadroAssuntos()" placeholder="Buscar assunto..." class="bg-slate-50 border border-slate-300 text-slate-800 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            <select id="filterAssuntoMateria" onchange="renderQuadroAssuntos()" class="bg-slate-50 border border-slate-300 text-slate-800 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                <option value="todas">Todas as Matérias</option>
-                                <option value="Matemática">Matemática</option>
-                                <option value="Biologia">Biologia</option>
-                                <option value="Física">Física</option>
-                                <option value="Química">Química</option>
-                                <option value="História">História</option>
-                                <option value="Geografia">Geografia</option>
-                                <option value="Filosofia">Filosofia</option>
-                                <option value="Sociologia">Sociologia</option>
-                                <option value="Português">Português</option>
-                                <option value="Espanhol">Espanhol</option>
-                                <option value="Artes">Artes</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div id="quadroAssuntosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dynamic List of Diagnostic Topic Cards -->
+                    <div id="diagnosticoList" class="space-y-3">
                         <!-- Populated dynamically -->
                     </div>
                 </section>
 
 
-                <!-- TAB 5: REGISTRO DE QUESTÕES -->
+                <!-- TAB 3: QUADRO DE ASSUNTOS -->
+                <section id="content-quadro" class="space-y-6 hidden">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-blue-600"></i> Quadro Dinâmico de Assuntos
+                            </h3>
+                            
+                            <!-- Search & Filter Controls -->
+                            <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                                <input type="text" id="filterAssuntoSearch" onkeyup="renderQuadroAssuntos()" placeholder="Buscar assunto..." class="bg-slate-50 border border-slate-300 text-slate-800 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none w-full sm:w-48">
+                                <select id="filterAssuntoMateria" onchange="renderQuadroAssuntos()" class="bg-slate-50 border border-slate-300 text-slate-800 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <option value="Todas">Todas as Matérias</option>
+                                    <option value="Matemática">Matemática</option>
+                                    <option value="Biologia">Biologia</option>
+                                    <option value="Física">Física</option>
+                                    <option value="Química">Química</option>
+                                    <option value="História">História</option>
+                                    <option value="Geografia">Geografia</option>
+                                    <option value="Filosofia">Filosofia</option>
+                                    <option value="Sociologia">Sociologia</option>
+                                    <option value="Português">Português</option>
+                                    <option value="Espanhol">Espanhol</option>
+                                    <option value="Artes">Artes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="quadroAssuntosGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- TAB 4: REGISTRO DE QUESTÕES -->
                 <section id="content-questoes" class="space-y-6 hidden">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-plus-circle text-blue-600"></i> Registrar Bateria de Questões
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-blue-600"></i> Registrar Bateria de Questões
                         </h3>
 
                         <form id="formQuestoes" onsubmit="salvarQuestoes(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -367,57 +385,53 @@
                                 <input type="number" id="qTotal" min="1" required placeholder="Ex: 15" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Acertos</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nº de Acertos</label>
                                 <input type="number" id="qAcertos" min="0" required placeholder="Ex: 12" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
                             </div>
 
-                            <div class="sm:col-span-2 lg:col-span-5 flex justify-end mt-2">
-                                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow">
+                            <div class="sm:col-span-2 lg:col-span-5 flex justify-end">
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow">
                                     <i class="fa-solid fa-floppy-disk"></i> Salvar Bateria
                                 </button>
                             </div>
                         </form>
-                    </div>
 
-                    <!-- History Table -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-history text-slate-600"></i> Histórico de Registros
-                        </h4>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
-                                        <th class="p-2.5">Data</th>
-                                        <th class="p-2.5">Matéria</th>
-                                        <th class="p-2.5">Assunto</th>
-                                        <th class="p-2.5 text-center">Total</th>
-                                        <th class="p-2.5 text-center">Acertos</th>
-                                        <th class="p-2.5 text-center">Erros</th>
-                                        <th class="p-2.5 text-center">% Acertos</th>
-                                        <th class="p-2.5 text-right">Ação</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tabelaQuestoesBody" class="divide-y divide-slate-100">
-                                    <!-- Dynamic rows -->
-                                </tbody>
-                            </table>
+                        <div class="pt-4 border-t border-slate-100">
+                            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock-rotate-left text-slate-500"></i> Histórico de Registros
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
+                                            <th class="p-2.5">Data</th>
+                                            <th class="p-2.5">Matéria</th>
+                                            <th class="p-2.5">Assunto</th>
+                                            <th class="p-2.5 text-center">Total</th>
+                                            <th class="p-2.5 text-center">Acertos</th>
+                                            <th class="p-2.5 text-center">Erros</th>
+                                            <th class="p-2.5 text-center">% Aproveitamento</th>
+                                            <th class="p-2.5 text-right">Ação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaQuestoesBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </section>
 
 
-                <!-- TAB 6: SIMULADOS & REDAÇÃO -->
+                <!-- TAB 5: SIMULADOS -->
                 <section id="content-simulados" class="space-y-6 hidden">
-                    
-                    <!-- Simulados Section -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-pen-nib text-indigo-600"></i> Registro de Simulados
                             </h3>
                         </div>
 
+                        <!-- Form without Banca dropdown per user request -->
                         <form id="formSimulados" onsubmit="salvarSimulado(event)" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Nome do Simulado</label>
@@ -445,28 +459,28 @@
                             </div>
 
                             <div class="sm:col-span-2 md:col-span-3 lg:col-span-6 flex justify-end">
-                                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow">
+                                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition shadow">
                                     Salvar Simulado
                                 </button>
                             </div>
                         </form>
 
-                        <div class="h-56 mt-4">
+                        <div class="h-60 mt-4">
                             <canvas id="chartSimulados"></canvas>
                         </div>
 
-                        <div class="overflow-x-auto">
+                        <div class="overflow-x-auto pt-2">
                             <table class="w-full text-left text-xs border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-100 text-slate-600 font-semibold border-b">
-                                        <th class="p-2">Data</th>
-                                        <th class="p-2">Simulado</th>
-                                        <th class="p-2 text-center">Ling</th>
-                                        <th class="p-2 text-center">Hum</th>
-                                        <th class="p-2 text-center">Nat</th>
-                                        <th class="p-2 text-center">Mat</th>
-                                        <th class="p-2 text-center">Total (/180)</th>
-                                        <th class="p-2 text-right">Ação</th>
+                                    <tr class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
+                                        <th class="p-2.5">Data</th>
+                                        <th class="p-2.5">Simulado</th>
+                                        <th class="p-2.5 text-center">Ling</th>
+                                        <th class="p-2.5 text-center">Hum</th>
+                                        <th class="p-2.5 text-center">Nat</th>
+                                        <th class="p-2.5 text-center">Mat</th>
+                                        <th class="p-2.5 text-center">Total (/180)</th>
+                                        <th class="p-2.5 text-right">Ação</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tabelaSimuladosBody" class="divide-y divide-slate-100"></tbody>
@@ -475,7 +489,7 @@
                     </div>
 
                     <!-- Redação Section -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-file-pen text-rose-600"></i> Treino de Redação Modelo 1000 Pts
                         </h3>
@@ -490,73 +504,78 @@
                                 <input type="date" id="redData" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Comp. 1 (Gramática)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">C1 (Gramática)</label>
                                 <input type="number" id="redC1" max="200" min="0" step="40" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Comp. 2 (Tema/Repertório)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">C2 (Tema)</label>
                                 <input type="number" id="redC2" max="200" min="0" step="40" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Comp. 3 (Projeto/Arg.)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">C3 (Argumentos)</label>
                                 <input type="number" id="redC3" max="200" min="0" step="40" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Comp. 4 (Coesão)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">C4 (Coesão)</label>
                                 <input type="number" id="redC4" max="200" min="0" step="40" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Comp. 5 (Intervenção)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">C5 (Proposta)</label>
                                 <input type="number" id="redC5" max="200" min="0" step="40" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
 
                             <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
-                                <button type="submit" class="bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow">
+                                <button type="submit" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition shadow">
                                     Salvar Redação
                                 </button>
                             </div>
                         </form>
 
-                        <div class="h-56 mt-4">
+                        <div class="h-60 mt-4">
                             <canvas id="chartRedacao"></canvas>
                         </div>
 
-                        <div class="overflow-x-auto">
+                        <div class="overflow-x-auto pt-2">
                             <table class="w-full text-left text-xs border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-100 text-slate-600 font-semibold border-b">
-                                        <th class="p-2">Data</th>
-                                        <th class="p-2">Tema</th>
-                                        <th class="p-2 text-center">Nota Final</th>
-                                        <th class="p-2 text-right">Ação</th>
+                                    <tr class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
+                                        <th class="p-2.5">Data</th>
+                                        <th class="p-2.5">Tema</th>
+                                        <th class="p-2.5 text-center">C1</th>
+                                        <th class="p-2.5 text-center">C2</th>
+                                        <th class="p-2.5 text-center">C3</th>
+                                        <th class="p-2.5 text-center">C4</th>
+                                        <th class="p-2.5 text-center">C5</th>
+                                        <th class="p-2.5 text-center">Nota Final</th>
+                                        <th class="p-2.5 text-right">Ação</th>
                                     </tr>
                                 </thead>
-                                <tbody id="tabelaRedacaoBody" class="divide-y divide-slate-100"></tbody>
+                                <tbody id="tabelaRedacoesBody" class="divide-y divide-slate-100"></tbody>
                             </table>
                         </div>
                     </div>
                 </section>
 
 
-                <!-- TAB 7: METAS PERSONALIZADAS -->
+                <!-- TAB 6: METAS -->
                 <section id="content-metas" class="space-y-6 hidden">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-trophy text-amber-500"></i> Criar Nova Meta de Estudos
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-amber-500"></i> Painel de Metas & Objetivos
                         </h3>
 
                         <form id="formMeta" onsubmit="salvarMeta(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Título da Meta</label>
-                                <input type="text" id="metaTitulo" required placeholder="Ex: Resolver 100 questões de Matemática" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
+                                <input type="text" id="metaTitulo" required placeholder="Ex: Resolver 500 questões de Matemática" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Alvo (Total de Questões/Provas)</label>
-                                <input type="number" id="metaAlvo" min="1" required placeholder="Ex: 100" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Alvo / Meta Total</label>
+                                <input type="number" id="metaAlvo" min="1" required placeholder="Ex: 500" class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-lg p-2 text-xs">
                             </div>
 
                             <div class="sm:col-span-3 flex justify-end">
-                                <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow">
+                                <button type="submit" class="bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition shadow">
                                     Adicionar Meta
                                 </button>
                             </div>
@@ -568,13 +587,14 @@
                     </div>
                 </section>
 
+                <!-- Bottom Spacer for Navigation Bar Clearance -->
+                <div class="h-12 w-full"></div>
+
             </div>
         </div>
-        <!-- Bottom Spacer for Navigation Bar Clearance -->
-        <div class="h-28 sm:h-32 w-full shrink-0" aria-hidden="true"></div>
     </main>
 
-    <!-- Fixed Bottom App Navigation Bar (Barra Fixa Estilo Aplicativo) -->
+    <!-- Fixed Bottom App Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 h-16 bg-slate-900 border-t border-slate-800 z-50 flex justify-around items-center px-1 text-slate-400 shadow-xl" style="padding-bottom: max(0.25rem, env(safe-area-inset-bottom));">
         <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item-active flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold transition">
             <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
@@ -585,8 +605,6 @@
             <i class="fa-solid fa-triangle-exclamation text-base mb-0.5 text-rose-400"></i>
             <span>Diagnóstico</span>
         </button>
-
-        
 
         <button onclick="switchTab('quadro')" id="nav-quadro" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
             <i class="fa-solid fa-list-check text-base mb-0.5"></i>
@@ -599,20 +617,19 @@
         </button>
 
         <button onclick="switchTab('simulados')" id="nav-simulados" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
-            <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i>
+            <i class="fa-solid fa-pen-nib text-base mb-0.5 text-indigo-400"></i>
             <span>Simulados</span>
         </button>
 
         <button onclick="switchTab('metas')" id="nav-metas" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
-            <i class="fa-solid fa-trophy text-base mb-0.5 text-amber-400"></i>
+            <i class="fa-solid fa-bullseye text-base mb-0.5 text-amber-400"></i>
             <span>Metas</span>
         </button>
     </nav>
 
-    <!-- API Modal -->
     <!-- JavaScript Application Logic -->
     <script>
-        // URL Path & Trailing Slash Sanitization
+        // URL Path Sanitizer
         (function sanitizeURL() {
             try {
                 if (window.location.pathname.endsWith('/index.html/')) {
@@ -628,31 +645,25 @@
             simulados: [],
             redacoes: [],
             metas: [],
-            bancoQuestoes: [],
             apiKey: ''
         };
 
-        // Ultra-Robust Multi-Tier Storage Engine (localStorage + sessionStorage + IndexedDB)
+        // Multi-Tier Storage Engine
         function salvarDados() {
             try {
                 const payload = JSON.stringify(db);
-                
-                // Tier 1: Unified Key in localStorage & sessionStorage
                 try { localStorage.setItem('enem_full_db', payload); } catch(e){}
                 try { sessionStorage.setItem('enem_full_db', payload); } catch(e){}
 
-                // Tier 2: Individual Category Keys (for backward & forward compatibility)
                 try { localStorage.setItem('enem_questoes', JSON.stringify(db.questoes || [])); } catch(e){}
                 try { localStorage.setItem('enem_simulados', JSON.stringify(db.simulados || [])); } catch(e){}
                 try { localStorage.setItem('enem_redacoes', JSON.stringify(db.redacoes || [])); } catch(e){}
                 try { localStorage.setItem('enem_metas', JSON.stringify(db.metas || [])); } catch(e){}
-                try { localStorage.setItem('enem_bancoQuestoes', JSON.stringify(db.bancoQuestoes || [])); } catch(e){}
                 if (db.apiKey) { try { localStorage.setItem('enem_apiKey', db.apiKey); } catch(e){} }
 
                 try { sessionStorage.setItem('enem_questoes', JSON.stringify(db.questoes || [])); } catch(e){}
                 try { sessionStorage.setItem('enem_metas', JSON.stringify(db.metas || [])); } catch(e){}
 
-                // Tier 3: Async IndexedDB Sync
                 salvarIDB(payload);
             } catch (e) {
                 console.error('Erro ao salvar dados:', e);
@@ -684,75 +695,63 @@
                 let candidateSimulados = [];
                 let candidateRedacoes = [];
                 let candidateMetas = [];
-                let candidateBanco = [];
                 let candidateApiKey = '';
 
-                // Helper to keep whichever candidate array has more elements
-                function updateCandidates(q, s, r, m, b, k) {
+                function updateCandidates(q, s, r, m, k) {
                     if (Array.isArray(q) && q.length >= candidateQuestoes.length) candidateQuestoes = q;
                     if (Array.isArray(s) && s.length >= candidateSimulados.length) candidateSimulados = s;
                     if (Array.isArray(r) && r.length >= candidateRedacoes.length) candidateRedacoes = r;
                     if (Array.isArray(m) && m.length >= candidateMetas.length) candidateMetas = m;
-                    if (Array.isArray(b) && b.length >= candidateBanco.length) candidateBanco = b;
                     if (k && !candidateApiKey) candidateApiKey = k;
                 }
 
-                // 1. Check localStorage enem_full_db
                 try {
                     const master = localStorage.getItem('enem_full_db');
                     if (master) {
                         const p = JSON.parse(master);
                         if (p && typeof p === 'object') {
-                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.apiKey);
                         }
                     }
                 } catch(e) {}
 
-                // 2. Check localStorage individual keys
                 try {
                     const q = localStorage.getItem('enem_questoes');
                     const s = localStorage.getItem('enem_simulados');
                     const r = localStorage.getItem('enem_redacoes');
                     const m = localStorage.getItem('enem_metas');
-                    const b = localStorage.getItem('enem_bancoQuestoes');
                     const k = localStorage.getItem('enem_apiKey');
                     updateCandidates(
                         q ? JSON.parse(q) : null,
                         s ? JSON.parse(s) : null,
                         r ? JSON.parse(r) : null,
                         m ? JSON.parse(m) : null,
-                        b ? JSON.parse(b) : null,
                         k
                     );
                 } catch(e) {}
 
-                // 3. Check sessionStorage enem_full_db & individual keys
                 try {
                     const sessMaster = sessionStorage.getItem('enem_full_db');
                     if (sessMaster) {
                         const p = JSON.parse(sessMaster);
                         if (p && typeof p === 'object') {
-                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.apiKey);
                         }
                     }
                     const sq = sessionStorage.getItem('enem_questoes');
                     const sm = sessionStorage.getItem('enem_metas');
-                    updateCandidates(sq ? JSON.parse(sq) : null, null, null, sm ? JSON.parse(sm) : null, null, null);
+                    updateCandidates(sq ? JSON.parse(sq) : null, null, null, sm ? JSON.parse(sm) : null, null);
                 } catch(e) {}
 
-                // Assign selected candidate arrays to db
                 db.questoes = candidateQuestoes;
                 db.simulados = candidateSimulados;
                 db.redacoes = candidateRedacoes;
                 db.metas = candidateMetas;
-                db.bancoQuestoes = candidateBanco;
                 if (candidateApiKey) db.apiKey = candidateApiKey;
 
-                // 4. Check IndexedDB if still empty
                 if (db.questoes.length === 0 && db.metas.length === 0) {
                     carregarIDB();
                 } else {
-                    // Re-sync all layers immediately with loaded candidates
                     salvarDados();
                 }
             } catch (e) {
@@ -776,7 +775,6 @@
                                 if (Array.isArray(parsed.simulados) && parsed.simulados.length > db.simulados.length) db.simulados = parsed.simulados;
                                 if (Array.isArray(parsed.redacoes) && parsed.redacoes.length > db.redacoes.length) db.redacoes = parsed.redacoes;
                                 if (Array.isArray(parsed.metas) && parsed.metas.length > db.metas.length) db.metas = parsed.metas;
-                                if (Array.isArray(parsed.bancoQuestoes) && parsed.bancoQuestoes.length > db.bancoQuestoes.length) db.bancoQuestoes = parsed.bancoQuestoes;
                                 if (parsed.apiKey) db.apiKey = parsed.apiKey;
                                 salvarDados();
                                 renderDashboard();
@@ -816,15 +814,13 @@
                 try {
                     let imported = JSON.parse(e.target.result);
                     
-                    // Normalize array wrapper [ {questoes:...} ]
                     if (Array.isArray(imported) && imported.length === 1 && typeof imported[0] === 'object') {
                         imported = imported[0];
                     }
 
-                    let nQuestoes = [], nSimulados = [], nRedacoes = [], nMetas = [], nBanco = [];
+                    let nQuestoes = [], nSimulados = [], nRedacoes = [], nMetas = [];
 
                     if (Array.isArray(imported)) {
-                        // Direct array of questions
                         if (imported.length > 0 && (imported[0].materia || imported[0].total || imported[0].assunto)) {
                             nQuestoes = imported;
                         }
@@ -836,17 +832,15 @@
                         nSimulados = imported.simulados || [];
                         nRedacoes = imported.redacoes || [];
                         nMetas = imported.metas || [];
-                        nBanco = imported.bancoQuestoes || [];
                     }
 
-                    const totalItems = nQuestoes.length + nSimulados.length + nRedacoes.length + nMetas.length + nBanco.length;
+                    const totalItems = nQuestoes.length + nSimulados.length + nRedacoes.length + nMetas.length;
 
                     if (totalItems > 0) {
                         db.questoes = nQuestoes;
                         db.simulados = nSimulados;
                         db.redacoes = nRedacoes;
                         db.metas = nMetas;
-                        db.bancoQuestoes = nBanco;
                         
                         salvarDados();
                         renderDashboard();
@@ -870,7 +864,7 @@
             reader.readAsText(file);
         }
 
-
+        // Navigation Switcher
         function switchTab(tab) {
             const tabs = ['dashboard', 'diagnostico', 'quadro', 'questoes', 'simulados', 'metas'];
             tabs.forEach(t => {
@@ -878,7 +872,7 @@
                 const navBtn = document.getElementById(`nav-${t}`);
                 if (sec) sec.classList.add('hidden');
                 if (navBtn) {
-                    navBtn.className = 'flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-slate-200 transition text-slate-400';
+                    navBtn.className = 'flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition text-slate-400';
                 }
             });
 
@@ -888,31 +882,42 @@
             if (activeNav) {
                 activeNav.className = 'nav-item-active flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold transition text-blue-400';
             }
+
             const mainEl = document.querySelector('main');
             if (mainEl) mainEl.scrollTop = 0;
 
             if (tab === 'dashboard') renderDashboard();
             if (tab === 'diagnostico') renderDiagnostico();
-            
             if (tab === 'quadro') renderQuadroAssuntos();
             if (tab === 'questoes') renderQuestoes();
             if (tab === 'simulados') renderSimulados();
             if (tab === 'metas') renderMetas();
         }
 
-        // Backup Export / Import
-        // Render Dashboard
-        let chart1Instance = null, chart2Instance = null;
-        
+        // Dates Helper
+        function setTodayDate() {
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const setVal = (id) => { const el = document.getElementById(id); if (el) el.value = todayStr; };
+            setVal('qData');
+            setVal('simData');
+            setVal('redData');
+
+            const options = { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' };
+            const formatted = new Date().toLocaleDateString('pt-BR', options);
+            const notebookDateEl = document.getElementById('notebookTodayDate');
+            if (notebookDateEl) notebookDateEl.innerText = formatted;
+        }
+
+        // Student Level Matrix R1 to R5
         const NIVEIS_ENEM = {
             R1: {
                 code: 'R1',
                 nome: 'Iniciante',
                 desc: 'Está começando do zero ou ficou muito tempo sem estudar e precisa construir a base.',
                 estrategia: 'Simulados mais fáceis/básicos, focados em questões essenciais para criar ritmo e diagnosticar lacunas iniciais.',
-                badgeClass: 'bg-gradient-to-tr from-rose-500 to-pink-600 text-white',
-                tagClass: 'text-rose-700 bg-rose-50 border-rose-200',
-                boxClass: 'bg-rose-50/70 border-rose-200 text-rose-950',
+                colorClass: 'text-rose-700 bg-rose-50 border-rose-200',
+                badgeBg: 'from-rose-500 to-red-600',
+                boxBg: 'bg-rose-50/80 border-rose-200 text-rose-950',
                 iconColor: 'text-rose-600'
             },
             R2: {
@@ -920,9 +925,9 @@
                 nome: 'Intermediário',
                 desc: 'Já viu boa parte do conteúdo, mas ainda tem lacunas e trava na hora de resolver questões.',
                 estrategia: 'Simulados de dificuldade leve a moderada, voltados para consolidar a base e praticar o formato de prova.',
-                badgeClass: 'bg-gradient-to-tr from-amber-500 to-yellow-500 text-white',
-                tagClass: 'text-amber-800 bg-amber-50 border-amber-200',
-                boxClass: 'bg-amber-50/70 border-amber-200 text-amber-950',
+                colorClass: 'text-amber-800 bg-amber-50 border-amber-200',
+                badgeBg: 'from-amber-500 via-yellow-400 to-amber-500',
+                boxBg: 'bg-amber-50/80 border-amber-200 text-amber-950',
                 iconColor: 'text-amber-600'
             },
             R3: {
@@ -930,19 +935,19 @@
                 nome: 'Avançado',
                 desc: 'Já tem boa base teórica, mas ainda erra por desatenção ou trava nas questões difíceis.',
                 estrategia: 'Simulados intermediários a difíceis, exigindo mais resistência, gestão de tempo e refinamento.',
-                badgeClass: 'bg-gradient-to-tr from-sky-500 to-blue-600 text-white',
-                tagClass: 'text-sky-800 bg-sky-50 border-sky-200',
-                boxClass: 'bg-sky-50/70 border-sky-200 text-sky-950',
-                iconColor: 'text-sky-600'
+                colorClass: 'text-blue-800 bg-blue-50 border-blue-200',
+                badgeBg: 'from-blue-600 to-indigo-600',
+                boxBg: 'bg-blue-50/80 border-blue-200 text-blue-950',
+                iconColor: 'text-blue-600'
             },
             R4: {
                 code: 'R4',
                 nome: 'Muito Avançado',
                 desc: 'Desempenho alto e estável, já próximo da nota de corte.',
                 estrategia: 'Simulados difíceis, focados em aumentar a consistência e lapidar detalhes.',
-                badgeClass: 'bg-gradient-to-tr from-indigo-600 to-blue-700 text-white',
-                tagClass: 'text-indigo-800 bg-indigo-50 border-indigo-200',
-                boxClass: 'bg-indigo-50/70 border-indigo-200 text-indigo-950',
+                colorClass: 'text-indigo-800 bg-indigo-50 border-indigo-200',
+                badgeBg: 'from-indigo-600 to-purple-600',
+                boxBg: 'bg-indigo-50/80 border-indigo-200 text-indigo-950',
                 iconColor: 'text-indigo-600'
             },
             R5: {
@@ -950,51 +955,43 @@
                 nome: 'Nível Máximo',
                 desc: 'Estudante pronto para a prova, focado em alta performance e questões complexas.',
                 estrategia: 'Simulados mais difíceis da plataforma, voltados a blindar o desempenho contra pegadinhas e questões de nível elevado.',
-                badgeClass: 'bg-gradient-to-tr from-purple-600 to-emerald-500 text-white',
-                tagClass: 'text-purple-800 bg-purple-50 border-purple-200',
-                boxClass: 'bg-purple-50/70 border-purple-200 text-purple-950',
+                colorClass: 'text-purple-800 bg-purple-50 border-purple-200',
+                badgeBg: 'from-purple-600 via-fuchsia-600 to-indigo-600',
+                boxBg: 'bg-purple-50/80 border-purple-200 text-purple-950',
                 iconColor: 'text-purple-600'
             }
         };
 
         function getNivelEstudante(pct, totalQ) {
-            if (totalQ === 0 || pct < 45) return NIVEIS_ENEM.R1;
-            if (pct < 62) return NIVEIS_ENEM.R2;
-            if (pct < 76) return NIVEIS_ENEM.R3;
-            if (pct < 88) return NIVEIS_ENEM.R4;
+            if (totalQ === 0) return NIVEIS_ENEM.R1;
+            if (pct < 45) return NIVEIS_ENEM.R1;
+            if (pct <= 61) return NIVEIS_ENEM.R2;
+            if (pct <= 75) return NIVEIS_ENEM.R3;
+            if (pct <= 87) return NIVEIS_ENEM.R4;
             return NIVEIS_ENEM.R5;
         }
 
         function renderNivelCard(pct, totalQ) {
-            const nivel = getNivelEstudante(pct, totalQ);
+            const level = getNivelEstudante(pct, totalQ);
             
-            const badgeEl = document.getElementById('levelBadgeHex');
-            if (badgeEl) {
-                badgeEl.className = `hexagon-badge cursor-pointer transition transform hover:scale-105 ${nivel.badgeClass} w-16 h-16 flex flex-col items-center justify-center shadow-lg font-extrabold shrink-0`;
-            }
-            
-            const codeEl = document.getElementById('levelBadgeCode');
-            if (codeEl) codeEl.innerText = nivel.code;
-
-            const titleEl = document.getElementById('levelTitle');
-            if (titleEl) {
-                titleEl.className = `text-xs font-bold border px-2.5 py-0.5 rounded-full ${nivel.tagClass}`;
-                titleEl.innerText = `${nivel.code} - ${nivel.nome}`;
-            }
-
-            const descEl = document.getElementById('levelDesc');
-            if (descEl) descEl.innerText = nivel.desc;
-
+            const badgeCode = document.getElementById('levelBadgeCode');
+            const badgeHex = document.getElementById('levelBadgeHex');
+            const title = document.getElementById('levelTitle');
+            const desc = document.getElementById('levelDesc');
             const estBox = document.getElementById('levelEstrategiaBox');
-            if (estBox) {
-                estBox.className = `mt-2.5 text-xs border p-3 rounded-xl flex items-start gap-2.5 shadow-sm ${nivel.boxClass}`;
+            const estText = document.getElementById('levelEstrategia');
+            const estIcon = document.getElementById('levelEstrategiaIcon');
+
+            if (badgeCode) badgeCode.innerText = level.code;
+            if (badgeHex) badgeHex.className = `hexagon-badge cursor-pointer transition transform hover:scale-110 bg-gradient-to-tr ${level.badgeBg} text-slate-950 w-20 h-20 flex flex-col items-center justify-center shadow-lg font-black shrink-0 border-2 border-amber-300`;
+            if (title) {
+                title.innerText = `${level.code} - ${level.nome}`;
+                title.className = `text-xs font-bold px-3 py-0.5 rounded-full border ${level.colorClass}`;
             }
-
-            const estEl = document.getElementById('levelEstrategia');
-            if (estEl) estEl.innerText = nivel.estrategia;
-
-            const iconEl = document.getElementById('levelEstrategiaIcon');
-            if (iconEl) iconEl.className = `fa-solid fa-bullseye text-sm mt-0.5 shrink-0 ${nivel.iconColor}`;
+            if (desc) desc.innerText = level.desc;
+            if (estText) estText.innerText = level.estrategia;
+            if (estBox) estBox.className = `mt-3 text-xs border p-3 rounded-xl flex items-start gap-2.5 ${level.boxBg}`;
+            if (estIcon) estIcon.className = `fa-solid fa-bullseye text-sm mt-0.5 shrink-0 ${level.iconColor}`;
         }
 
         function openNiveisModal() {
@@ -1005,55 +1002,71 @@
             document.getElementById('modalNiveis').classList.add('hidden');
         }
 
+        let chart1Instance = null, chart2Instance = null, chartSimuladosDashInstance = null, chartSimuladosInstance = null, chartRedacaoInstance = null;
 
         function renderDashboard() {
             let totalQ = 0, totalAcertos = 0;
+
             db.questoes.forEach(q => {
                 totalQ += Number(q.total);
                 totalAcertos += Number(q.acertos);
             });
 
-            const pct = totalQ > 0 ? Math.round((totalAcertos / totalQ) * 100) : 0;
-            document.getElementById('dashTotalQuestoes').innerText = totalQ;
-            document.getElementById('dashPercentAcertos').innerText = `${pct}%`;
-            document.getElementById('dashTotalRedacoes').innerText = db.redacoes.length;
+            db.simulados.forEach(s => {
+                const sAcertos = Number(s.ling || 0) + Number(s.hum || 0) + Number(s.nat || 0) + Number(s.mat || 0);
+                totalQ += 180;
+                totalAcertos += sAcertos;
+            });
 
-            // Diagnosis Badge
+            const pct = totalQ > 0 ? Math.round((totalAcertos / totalQ) * 100) : 0;
+            
+            const elTotalQ = document.getElementById('dashTotalQuestoes');
+            const elPct = document.getElementById('dashPercentAcertos');
+            const elSim = document.getElementById('dashTotalSimulados');
+            const elRed = document.getElementById('dashTotalRedacoes');
+
+            if (elTotalQ) elTotalQ.innerText = totalQ;
+            if (elPct) elPct.innerText = `${pct}%`;
+            if (elSim) elSim.innerText = db.simulados.length;
+            if (elRed) elRed.innerText = db.redacoes.length;
+
             const qTitle = document.getElementById('qualityTitle');
             const qSub = document.getElementById('qualitySubtitle');
             const qDesc = document.getElementById('qualityDesc');
             const qBadge = document.getElementById('qualityBadge');
 
-            if (totalQ === 0) {
-                qTitle.innerText = "Sem Dados";
-                qTitle.className = "text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600";
-                qSub.innerText = "Registre suas primeiras questões";
-                qDesc.innerText = "Comece a praticar para calcular seu termômetro de aprendizado.";
-                qBadge.className = "w-16 h-16 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center text-2xl font-bold shrink-0";
-            } else if (pct >= 85) {
-                qTitle.innerText = "Excelente (Consolidado)";
-                qTitle.className = "text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700";
-                qSub.innerText = "Excelente Desempenho Global! 🎉";
-                qDesc.innerText = "Seu nível de retenção está ótimo! Continue mantendo a rotina de simulados.";
-                qBadge.className = "w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold shrink-0";
-            } else if (pct >= 70) {
-                qTitle.innerText = "Bom Rendimento";
-                qTitle.className = "text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700";
-                qSub.innerText = "Evolução Constante";
-                qDesc.innerText = "Bom aproveitamento! Foque na revisão dos tópicos com mais erros.";
-                qBadge.className = "w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold shrink-0";
-            } else if (pct >= 50) {
-                qTitle.innerText = "Regular / Atenção";
-                qTitle.className = "text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700";
-                qSub.innerText = "Reforço Prático Necessário";
-                qDesc.innerText = "Seu percentual indica lacunas de teoria em alguns tópicos. Veja o Diagnóstico!";
-                qBadge.className = "w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold shrink-0";
-            } else {
-                qTitle.innerText = "Atenção Crítica";
-                qTitle.className = "text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700";
-                qSub.innerText = "Necessidade de Revisão Teórica";
-                qDesc.innerText = "Taxa de erro alta. Recomendado refazer a teoria básica dos principais tópicos.";
-                qBadge.className = "w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold shrink-0";
+            if (qTitle && qSub && qDesc && qBadge) {
+                if (totalQ === 0) {
+                    qTitle.innerText = "Sem Dados";
+                    qTitle.className = "text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600";
+                    qSub.innerText = "Registre suas primeiras questões";
+                    qDesc.innerText = "Comece a praticar para calcular seu termômetro de aprendizado.";
+                    qBadge.className = "w-16 h-16 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center text-2xl font-bold shrink-0";
+                } else if (pct >= 85) {
+                    qTitle.innerText = "Excelente (Consolidado)";
+                    qTitle.className = "text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700";
+                    qSub.innerText = "Excelente Desempenho Global! 🎉";
+                    qDesc.innerText = "Seu nível de retenção está ótimo! Continue mantendo a rotina de simulados.";
+                    qBadge.className = "w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold shrink-0";
+                } else if (pct >= 70) {
+                    qTitle.innerText = "Bom Rendimento";
+                    qTitle.className = "text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-700";
+                    qSub.innerText = "Evolução Constante";
+                    qDesc.innerText = "Bom aproveitamento! Foque na revisão dos tópicos com mais erros.";
+                    qBadge.className = "w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold shrink-0";
+                } else if (pct >= 50) {
+                    qTitle.innerText = "Regular / Atenção";
+                    qTitle.className = "text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-700";
+                    qSub.innerText = "Reforço Prático Necessário";
+                    qDesc.innerText = "Seu percentual indica lacunas de teoria em alguns tópicos. Veja o Diagnóstico!";
+                    qBadge.className = "w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold shrink-0";
+                } else {
+                    qTitle.innerText = "Atenção Crítica";
+                    qTitle.className = "text-xs font-bold px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700";
+                    qSub.innerText = "Necessidade de Revisão Teórica";
+                    qDesc.innerText = "Taxa de erro alta. Recomendado refazer a teoria básica dos principais tópicos.";
+                    qBadge.className = "w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold shrink-0";
+                }
             }
 
             renderCharts();
@@ -1063,53 +1076,109 @@
 
         function renderCharts() {
             const materias = ["Matemática", "Biologia", "Física", "Química", "História", "Geografia", "Filosofia", "Sociologia", "Português", "Espanhol", "Artes"];
+            
             const acertosMat = materias.map(m => {
-                const qList = db.questoes.filter(q => q.materia === m);
-                return qList.reduce((acc, curr) => acc + Number(curr.acertos), 0);
+                let count = 0;
+                db.questoes.filter(q => q.materia === m).forEach(q => count += Number(q.acertos));
+
+                db.simulados.forEach(s => {
+                    if (m === "Matemática") count += Number(s.mat || 0);
+                    else if (m === "Português") count += Math.round(Number(s.ling || 0) * 0.6);
+                    else if (m === "Espanhol") count += Math.round(Number(s.ling || 0) * 0.2);
+                    else if (m === "Artes") count += Math.round(Number(s.ling || 0) * 0.2);
+                    else if (m === "História") count += Math.round(Number(s.hum || 0) * 0.3);
+                    else if (m === "Geografia") count += Math.round(Number(s.hum || 0) * 0.3);
+                    else if (m === "Filosofia") count += Math.round(Number(s.hum || 0) * 0.2);
+                    else if (m === "Sociologia") count += Math.round(Number(s.hum || 0) * 0.2);
+                    else if (m === "Biologia") count += Math.round(Number(s.nat || 0) * 0.35);
+                    else if (m === "Física") count += Math.round(Number(s.nat || 0) * 0.35);
+                    else if (m === "Química") count += Math.round(Number(s.nat || 0) * 0.3);
+                });
+                return count;
             });
 
-            const ctx1 = document.getElementById('chartMaterias').getContext('2d');
-            if (chart1Instance) chart1Instance.destroy();
-            chart1Instance = new Chart(ctx1, {
-                type: 'bar',
-                data: {
-                    labels: materias,
-                    datasets: [{
-                        label: 'Acertos',
-                        data: acertosMat,
-                        backgroundColor: '#3b82f6',
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true } }
-                }
-            });
+            const elCanvas1 = document.getElementById('chartMaterias');
+            if (elCanvas1) {
+                const ctx1 = elCanvas1.getContext('2d');
+                if (chart1Instance) chart1Instance.destroy();
+                chart1Instance = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: materias,
+                        datasets: [{
+                            label: 'Acertos',
+                            data: acertosMat,
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
 
             let totalQ = 0, totalA = 0;
             db.questoes.forEach(q => { totalQ += Number(q.total); totalA += Number(q.acertos); });
-            const totalE = totalQ - totalA;
-
-            const ctx2 = document.getElementById('chartProporcao').getContext('2d');
-            if (chart2Instance) chart2Instance.destroy();
-            chart2Instance = new Chart(ctx2, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Acertos', 'Erros'],
-                    datasets: [{
-                        data: [totalA, totalE],
-                        backgroundColor: ['#10b981', '#f43f5e']
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
-                }
+            db.simulados.forEach(s => {
+                totalQ += 180;
+                totalA += (Number(s.ling || 0) + Number(s.hum || 0) + Number(s.nat || 0) + Number(s.mat || 0));
             });
+            const totalE = Math.max(0, totalQ - totalA);
+
+            const elCanvas2 = document.getElementById('chartProporcao');
+            if (elCanvas2) {
+                const ctx2 = elCanvas2.getContext('2d');
+                if (chart2Instance) chart2Instance.destroy();
+                chart2Instance = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Acertos', 'Erros'],
+                        datasets: [{
+                            data: [totalA, totalE],
+                            backgroundColor: ['#10b981', '#f43f5e']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            const elCanvasSimDash = document.getElementById('chartSimuladosDash');
+            if (elCanvasSimDash) {
+                const ctxSimDash = elCanvasSimDash.getContext('2d');
+                if (chartSimuladosDashInstance) chartSimuladosDashInstance.destroy();
+
+                const sortedSims = [...db.simulados].reverse();
+                chartSimuladosDashInstance = new Chart(ctxSimDash, {
+                    type: 'line',
+                    data: {
+                        labels: sortedSims.map(s => s.nome),
+                        datasets: [{
+                            label: 'Acertos (/180)',
+                            data: sortedSims.map(s => Number(s.ling || 0) + Number(s.hum || 0) + Number(s.nat || 0) + Number(s.mat || 0)),
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { min: 0, max: 180 } },
+                        plugins: { legend: { display: true, position: 'top' } }
+                    }
+                });
+            }
         }
 
         function renderTopAssuntosDash() {
@@ -1130,24 +1199,27 @@
             })).sort((a, b) => b.total - a.total).slice(0, 4);
 
             const container = document.getElementById('dashTopAssuntosList');
+            if (!container) return;
+
             if (sorted.length === 0) {
                 container.innerHTML = `<div class="col-span-4 text-center py-4 text-slate-500 text-xs">Nenhum tópico registrado ainda.</div>`;
                 return;
             }
 
             container.innerHTML = sorted.map(item => `
-                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
-                    <span class="text-[10px] font-bold text-blue-600 uppercase block">${item.materia}</span>
-                    <h5 class="text-xs font-bold text-slate-800 truncate" title="${item.assunto}">${item.assunto}</h5>
-                    <div class="flex justify-between items-center mt-2 text-[11px]">
-                        <span class="text-slate-500">${item.total} qst</span>
-                        <span class="font-bold ${item.pct >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${item.pct}% acertos</span>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">${item.materia}</span>
+                        <span class="text-xs font-bold text-slate-800">${item.pct}%</span>
+                    </div>
+                    <h5 class="text-xs font-bold text-slate-900 truncate" title="${item.assunto}">${item.assunto}</h5>
+                    <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div class="bg-blue-600 h-full transition-all" style="width: ${item.pct}%"></div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Render NEW Diagnóstico Tab
         function renderDiagnostico() {
             const assuntosMap = {};
             db.questoes.forEach(q => {
@@ -1167,29 +1239,35 @@
                 return { assunto: k, materia: assuntosMap[k].materia, total: t, acertos: a, erros: e, pct };
             });
 
-            document.getElementById('diagTotalTopicos').innerText = items.length;
+            const elTotal = document.getElementById('diagTotalTopicos');
+            if (elTotal) elTotal.innerText = items.length;
 
             const criticos = items.filter(i => i.pct < 60);
             const atencao = items.filter(i => i.pct >= 60 && i.pct <= 75);
             const dominados = items.filter(i => i.pct > 75);
 
-            document.getElementById('diagTopicosCriticos').innerText = criticos.length;
-            document.getElementById('diagTopicosAtencao').innerText = atencao.length;
-            document.getElementById('diagTopicosDominados').innerText = dominados.length;
+            const elCrit = document.getElementById('diagTopicosCriticos');
+            const elAten = document.getElementById('diagTopicosAtencao');
+            const elDom = document.getElementById('diagTopicosDominados');
+
+            if (elCrit) elCrit.innerText = criticos.length;
+            if (elAten) elAten.innerText = atencao.length;
+            if (elDom) elDom.innerText = dominados.length;
 
             const list = document.getElementById('diagnosticoList');
+            if (!list) return;
+
             if (items.length === 0) {
                 list.innerHTML = `<div class="text-center py-8 text-slate-500 text-xs">Nenhum dado registrado para análise. Comece a cadastrar baterias de questões!</div>`;
                 return;
             }
 
-            // Sort by lowest percentage first
             const sorted = items.sort((a, b) => a.pct - b.pct);
 
             list.innerHTML = sorted.map(item => {
                 let badgeClass = "bg-rose-100 text-rose-700 border-rose-200";
                 let statusText = "🔴 Atenção Crítica";
-                let adviceText = "Alta taxa de erro. Recomendado estudo teórico urgente e bateria focada de questões no Banco IA.";
+                let adviceText = "Alta taxa de erro. Recomendado estudo teórico urgente e bateria focada de questões.";
                 let barColor = "bg-rose-500";
 
                 if (item.pct >= 75) {
@@ -1200,35 +1278,31 @@
                 } else if (item.pct >= 60) {
                     badgeClass = "bg-amber-100 text-amber-700 border-amber-200";
                     statusText = "🟡 Em Reforço";
-                    adviceText = "Rendimento intermediário. Fazer mais 15 questões para consolidar.";
+                    adviceText = "Rendimento médio. Recomenda-se treinar questões adicionais para fixação.";
                     barColor = "bg-amber-500";
                 }
 
                 return `
-                    <div class="p-4 rounded-xl border bg-slate-50 border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div class="space-y-1.5 flex-1">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">${item.materia}</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeClass}">${statusText}</span>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm space-y-3 card-hover">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">${item.materia}</span>
+                                <h4 class="text-sm font-bold text-slate-900 mt-1">${item.assunto}</h4>
                             </div>
-                            <h4 class="text-sm font-bold text-slate-900">${item.assunto}</h4>
-                            <p class="text-xs text-slate-500">${adviceText}</p>
-
-                            <!-- Progress bar -->
-                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-2">
-                                <div class="${barColor} h-full transition-all" style="width: ${item.pct}%"></div>
-                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${badgeClass} self-start sm:self-auto">${statusText} (${item.pct}%)</span>
                         </div>
 
-                        <div class="flex items-center gap-4 border-t md:border-t-0 border-slate-200 pt-3 md:pt-0 shrink-0">
-                            <div class="text-right">
-                                <span class="text-lg font-extrabold text-slate-800">${item.pct}%</span>
-                                <span class="text-[10px] text-slate-500 block">${item.acertos} / ${item.total} acertos</span>
-                            </div>
-                            <button onclick="praticarAssunto('${item.materia}', '${item.assunto}')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5">
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div class="${barColor} h-full transition-all" style="width: ${item.pct}%"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-600 pt-1 flex-wrap gap-2">
+                            <span>Estatística: <strong>${item.acertos}</strong> acertos / <strong>${item.total}</strong> questões (${item.erros} erros)</span>
+                            <button onclick="praticarAssunto('${item.materia}', '${item.assunto}')" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow flex items-center gap-1.5">
                                 <i class="fa-solid fa-pen-to-square"></i> Praticar Questões
                             </button>
                         </div>
+                        <p class="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-lg border border-slate-100">${adviceText}</p>
                     </div>
                 `;
             }).join('');
@@ -1236,24 +1310,22 @@
 
         function praticarAssunto(materia, assunto) {
             switchTab('questoes');
-            const mSelect = document.getElementById('qMateria');
-            const aInput = document.getElementById('qAssunto');
-            if (mSelect) mSelect.value = materia;
-            if (aInput) aInput.value = assunto;
-            const tInput = document.getElementById('qTotal');
-            if (tInput) tInput.focus();
+            const elMat = document.getElementById('qMateria');
+            const elAss = document.getElementById('qAssunto');
+            const elTot = document.getElementById('qTotal');
+            if (elMat) elMat.value = materia;
+            if (elAss) elAss.value = assunto;
+            if (elTot) elTot.focus();
         }
 
         function renderQuadroAssuntos() {
-            const search = document.getElementById('filterAssuntoSearch').value.toLowerCase();
-            const matFilter = document.getElementById('filterAssuntoMateria').value;
+            const searchVal = (document.getElementById('filterAssuntoSearch')?.value || '').toLowerCase();
+            const materiaVal = document.getElementById('filterAssuntoMateria')?.value || 'Todas';
 
             const assuntosMap = {};
-            db.questoes.forEach(q => {
-                if (matFilter !== 'todas' && q.materia !== matFilter) return;
-                const key = q.assunto.trim();
-                if (search && !key.toLowerCase().includes(search) && !q.materia.toLowerCase().includes(search)) return;
 
+            db.questoes.forEach(q => {
+                const key = q.assunto.trim();
                 if (!assuntosMap[key]) {
                     assuntosMap[key] = { materia: q.materia, total: 0, acertos: 0, sessoes: 0 };
                 }
@@ -1262,48 +1334,69 @@
                 assuntosMap[key].sessoes += 1;
             });
 
-            const grid = document.getElementById('quadroAssuntosGrid');
-            const keys = Object.keys(assuntosMap);
+            let items = Object.keys(assuntosMap).map(k => {
+                const t = assuntosMap[k].total;
+                const a = assuntosMap[k].acertos;
+                const pct = t > 0 ? Math.round((a / t) * 100) : 0;
+                return {
+                    assunto: k,
+                    materia: assuntosMap[k].materia,
+                    total: t,
+                    acertos: a,
+                    sessoes: assuntosMap[k].sessoes,
+                    pct
+                };
+            });
 
-            if (keys.length === 0) {
+            if (materiaVal !== 'Todas') {
+                items = items.filter(i => i.materia === materiaVal);
+            }
+
+            if (searchVal) {
+                items = items.filter(i => i.assunto.toLowerCase().includes(searchVal) || i.materia.toLowerCase().includes(searchVal));
+            }
+
+            const grid = document.getElementById('quadroAssuntosGrid');
+            if (!grid) return;
+
+            if (items.length === 0) {
                 grid.innerHTML = `<div class="col-span-3 text-center py-8 text-slate-500 text-xs">Nenhum assunto encontrado.</div>`;
                 return;
             }
 
-            grid.innerHTML = keys.map(k => {
-                const item = assuntosMap[k];
-                const pct = Math.round((item.acertos / item.total) * 100);
-                return `
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold text-blue-600 uppercase">${item.materia}</span>
-                            <span class="text-[10px] text-slate-600 font-medium">${item.sessoes} sessões</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-slate-800">${k}</h4>
-                        <div class="flex justify-between items-center text-xs font-semibold">
-                            <span class="text-slate-500">${item.acertos}/${item.total} acertos</span>
-                            <span class="${pct >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pct}%</span>
-                        </div>
-                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                            <div class="${pct >= 75 ? 'bg-emerald-500' : 'bg-amber-500'} h-full" style="width: ${pct}%"></div>
-                        </div>
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm space-y-2 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">${item.materia}</span>
+                        <span class="text-[10px] text-slate-500 font-medium">${item.sessoes} sessões</span>
                     </div>
-                `;
-            }).join('');
+                    <h4 class="text-xs font-bold text-slate-900 leading-snug">${item.assunto}</h4>
+                    
+                    <div class="flex items-center justify-between text-xs text-slate-600 pt-1">
+                        <span>${item.acertos} / ${item.total} acertos</span>
+                        <strong class="text-blue-600 font-bold">${item.pct}%</strong>
+                    </div>
+
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-blue-600 h-full transition-all" style="width: ${item.pct}%"></div>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // Questoes Form & History
+        // Questions Logic
         function salvarQuestoes(e) {
             e.preventDefault();
             const data = document.getElementById('qData').value;
             const materia = document.getElementById('qMateria').value;
-            const assunto = document.getElementById('qAssunto').value.trim();
+            const assunto = document.getElementById('qAssunto').value;
             const total = Number(document.getElementById('qTotal').value);
             const acertos = Number(document.getElementById('qAcertos').value);
 
             db.questoes.unshift({ id: Date.now(), data, materia, assunto, total, acertos });
             salvarDados();
             renderQuestoes();
+            renderDashboard();
             document.getElementById('formQuestoes').reset();
             setTodayDate();
         }
@@ -1312,12 +1405,15 @@
             db.questoes = db.questoes.filter(q => q.id !== id);
             salvarDados();
             renderQuestoes();
+            renderDashboard();
         }
 
         function renderQuestoes() {
             const tbody = document.getElementById('tabelaQuestoesBody');
+            if (!tbody) return;
+
             if (db.questoes.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-500">Nenhuma bateria registrada.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-400">Nenhuma bateria de questões registrada.</td></tr>`;
                 return;
             }
 
@@ -1327,12 +1423,12 @@
                 return `
                     <tr class="hover:bg-slate-50 border-b border-slate-100">
                         <td class="p-2.5">${q.data}</td>
-                        <td class="p-2.5 font-semibold text-blue-600">${q.materia}</td>
-                        <td class="p-2.5 text-slate-800 font-medium">${q.assunto}</td>
+                        <td class="p-2.5 font-bold text-blue-600">${q.materia}</td>
+                        <td class="p-2.5 font-medium text-slate-800">${q.assunto}</td>
                         <td class="p-2.5 text-center">${q.total}</td>
-                        <td class="p-2.5 text-center text-emerald-600 font-bold">${q.acertos}</td>
-                        <td class="p-2.5 text-center text-rose-500">${erros}</td>
-                        <td class="p-2.5 text-center font-bold ${pct >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pct}%</td>
+                        <td class="p-2.5 text-center text-emerald-600 font-semibold">${q.acertos}</td>
+                        <td class="p-2.5 text-center text-rose-500 font-semibold">${erros}</td>
+                        <td class="p-2.5 text-center font-bold text-slate-900">${pct}%</td>
                         <td class="p-2.5 text-right">
                             <button onclick="deletarQuestao(${q.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
                         </td>
@@ -1341,8 +1437,7 @@
             }).join('');
         }
 
-        // Simulados Logic
-        let chartSimuladosInstance = null;
+        // Simulados Logic (NO BANCA DROPDOWN!)
         function salvarSimulado(e) {
             e.preventDefault();
             const nome = document.getElementById('simNome').value;
@@ -1355,6 +1450,7 @@
             db.simulados.unshift({ id: Date.now(), nome, data, ling, hum, nat, mat });
             salvarDados();
             renderSimulados();
+            renderDashboard();
             document.getElementById('formSimulados').reset();
             setTodayDate();
         }
@@ -1363,56 +1459,66 @@
             db.simulados = db.simulados.filter(s => s.id !== id);
             salvarDados();
             renderSimulados();
+            renderDashboard();
         }
 
         function renderSimulados() {
             const tbody = document.getElementById('tabelaSimuladosBody');
-            tbody.innerHTML = db.simulados.map(s => {
-                const total = s.ling + s.hum + s.nat + s.mat;
-                return `
-                    <tr class="hover:bg-slate-50 border-b border-slate-100">
-                        <td class="p-2">${s.data}</td>
-                        <td class="p-2 font-semibold text-slate-800">${s.nome}</td>
-                        <td class="p-2 text-center">${s.ling}</td>
-                        <td class="p-2 text-center">${s.hum}</td>
-                        <td class="p-2 text-center">${s.nat}</td>
-                        <td class="p-2 text-center">${s.mat}</td>
-                        <td class="p-2 text-center font-bold text-indigo-600">${total}</td>
-                        <td class="p-2 text-right">
-                            <button onclick="deletarSimulado(${s.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            // Chart
-            const sorted = [...db.simulados].reverse();
-            const ctx = document.getElementById('chartSimulados').getContext('2d');
-            if (chartSimuladosInstance) chartSimuladosInstance.destroy();
-
-            chartSimuladosInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: sorted.map(s => s.nome),
-                    datasets: [{
-                        label: 'Total de Acertos (/180)',
-                        data: sorted.map(s => s.ling + s.hum + s.nat + s.mat),
-                        borderColor: '#6366f1',
-                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
-                        fill: true,
-                        tension: 0.3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { y: { min: 0, max: 180 } }
+            if (tbody) {
+                if (db.simulados.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-400">Nenhum simulado registrado.</td></tr>`;
+                } else {
+                    tbody.innerHTML = db.simulados.map(s => {
+                        const total = (s.ling || 0) + (s.hum || 0) + (s.nat || 0) + (s.mat || 0);
+                        return `
+                            <tr class="hover:bg-slate-50 border-b border-slate-100">
+                                <td class="p-2.5">${s.data}</td>
+                                <td class="p-2.5 font-bold text-slate-900">${s.nome}</td>
+                                <td class="p-2.5 text-center">${s.ling}</td>
+                                <td class="p-2.5 text-center">${s.hum}</td>
+                                <td class="p-2.5 text-center">${s.nat}</td>
+                                <td class="p-2.5 text-center">${s.mat}</td>
+                                <td class="p-2.5 text-center font-bold text-indigo-600">${total}</td>
+                                <td class="p-2.5 text-right">
+                                    <button onclick="deletarSimulado(${s.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
                 }
-            });
+            }
+
+            const sorted = [...db.simulados].reverse();
+            const elCanvasSim = document.getElementById('chartSimulados');
+            if (elCanvasSim) {
+                const ctx = elCanvasSim.getContext('2d');
+                if (chartSimuladosInstance) chartSimuladosInstance.destroy();
+
+                chartSimuladosInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: sorted.map(s => s.nome),
+                        datasets: [{
+                            label: 'Total de Acertos (/180)',
+                            data: sorted.map(s => (s.ling || 0) + (s.hum || 0) + (s.nat || 0) + (s.mat || 0)),
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { min: 0, max: 180 } }
+                    }
+                });
+            }
         }
 
         // Redacao Logic
-        let chartRedacaoInstance = null;
         function salvarRedacao(e) {
             e.preventDefault();
             const tema = document.getElementById('redTema').value;
@@ -1424,9 +1530,11 @@
             const c5 = Number(document.getElementById('redC5').value);
 
             const notaFinal = c1 + c2 + c3 + c4 + c5;
+
             db.redacoes.unshift({ id: Date.now(), tema, data, c1, c2, c3, c4, c5, notaFinal });
             salvarDados();
             renderRedacoes();
+            renderDashboard();
             document.getElementById('formRedacao').reset();
             setTodayDate();
         }
@@ -1435,44 +1543,61 @@
             db.redacoes = db.redacoes.filter(r => r.id !== id);
             salvarDados();
             renderRedacoes();
+            renderDashboard();
         }
 
         function renderRedacoes() {
-            const tbody = document.getElementById('tabelaRedacaoBody');
-            tbody.innerHTML = db.redacoes.map(r => `
-                <tr class="hover:bg-slate-50 border-b border-slate-100">
-                    <td class="p-2">${r.data}</td>
-                    <td class="p-2 font-medium text-slate-800">${r.tema}</td>
-                    <td class="p-2 text-center font-bold text-rose-600">${r.notaFinal}</td>
-                    <td class="p-2 text-right">
-                        <button onclick="deletarRedacao(${r.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
+            const tbody = document.getElementById('tabelaRedacoesBody');
+            if (tbody) {
+                if (db.redacoes.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="9" class="text-center py-6 text-slate-400">Nenhuma redação registrada.</td></tr>`;
+                } else {
+                    tbody.innerHTML = db.redacoes.map(r => `
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-2.5">${r.data}</td>
+                            <td class="p-2.5 font-medium text-slate-800">${r.tema}</td>
+                            <td class="p-2.5 text-center">${r.c1}</td>
+                            <td class="p-2.5 text-center">${r.c2}</td>
+                            <td class="p-2.5 text-center">${r.c3}</td>
+                            <td class="p-2.5 text-center">${r.c4}</td>
+                            <td class="p-2.5 text-center">${r.c5}</td>
+                            <td class="p-2.5 text-center font-bold text-rose-600">${r.notaFinal}</td>
+                            <td class="p-2.5 text-right">
+                                <button onclick="deletarRedacao(${r.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
 
             const sorted = [...db.redacoes].reverse();
-            const ctx = document.getElementById('chartRedacao').getContext('2d');
-            if (chartRedacaoInstance) chartRedacaoInstance.destroy();
+            const elCanvasRed = document.getElementById('chartRedacao');
+            if (elCanvasRed) {
+                const ctx = elCanvasRed.getContext('2d');
+                if (chartRedacaoInstance) chartRedacaoInstance.destroy();
 
-            chartRedacaoInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: sorted.map((r, i) => `#${i+1}`),
-                    datasets: [{
-                        label: 'Nota Final',
-                        data: sorted.map(r => r.notaFinal),
-                        borderColor: '#f43f5e',
-                        backgroundColor: 'rgba(244, 63, 94, 0.1)',
-                        fill: true,
-                        tension: 0.3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { y: { min: 0, max: 1000 } }
-                }
-            });
+                chartRedacaoInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: sorted.map(r => r.data),
+                        datasets: [{
+                            label: 'Nota Final (/1000)',
+                            data: sorted.map(r => r.notaFinal),
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { min: 0, max: 1000 } }
+                    }
+                });
+            }
         }
 
         // Metas Logic
@@ -1506,6 +1631,8 @@
 
         function renderMetas() {
             const grid = document.getElementById('metasGrid');
+            if (!grid) return;
+
             if (db.metas.length === 0) {
                 grid.innerHTML = `<div class="col-span-2 text-center py-6 text-slate-500 text-xs">Nenhuma meta criada ainda.</div>`;
                 return;
@@ -1514,15 +1641,15 @@
             grid.innerHTML = db.metas.map(m => {
                 const pct = Math.min(100, Math.round((m.atual / m.alvo) * 100));
                 return `
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm space-y-3 card-hover">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-sm font-bold text-slate-800">${m.titulo}</h4>
+                            <h4 class="text-sm font-bold text-slate-900">${m.titulo}</h4>
                             <button onclick="deletarMeta(${m.id})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash text-xs"></i></button>
                         </div>
 
-                        <div class="flex items-center justify-between text-xs text-slate-500">
-                            <span>Progresso: ${m.atual} / ${m.alvo}</span>
-                            <span class="font-bold text-amber-600">${pct}%</span>
+                        <div class="flex items-center justify-between text-xs text-slate-600">
+                            <span>Progresso: <strong>${m.atual}</strong> / ${m.alvo}</span>
+                            <span class="font-extrabold text-amber-600">${pct}%</span>
                         </div>
 
                         <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
@@ -1530,9 +1657,9 @@
                         </div>
 
                         <div class="flex justify-end gap-2 pt-1">
-                            <button onclick="progressoMeta(${m.id}, -5)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold">-5</button>
-                            <button onclick="progressoMeta(${m.id}, 5)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg text-xs font-bold">+5</button>
-                            <button onclick="progressoMeta(${m.id}, 20)" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-xs font-bold">+20</button>
+                            <button onclick="progressoMeta(${m.id}, -5)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold active:scale-95 transition">-5</button>
+                            <button onclick="progressoMeta(${m.id}, 5)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg text-xs font-bold active:scale-95 transition">+5</button>
+                            <button onclick="progressoMeta(${m.id}, 20)" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-xs font-bold active:scale-95 transition">+20</button>
                         </div>
                     </div>
                 `;
@@ -1540,10 +1667,8 @@
         }
     
         // Init App On Load
-        // Immediate Execution on Script Load
         carregarDados();
 
-        // Execution on DOMContentLoaded
         document.addEventListener('DOMContentLoaded', function() {
             carregarDados();
             setTodayDate();
@@ -1555,7 +1680,6 @@
             renderMetas();
         });
 
-        // Execution on Window Load
         window.onload = function() {
             carregarDados();
             setTodayDate();
@@ -1574,83 +1698,64 @@
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-sky-100 p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
-                    <div class="bg-blue-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">
+                    <div class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs">
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-900">Matriz de Níveis ENEM (R1 a R5)</h3>
-                        <p class="text-xs text-slate-500">Classificação baseada no seu desempenho global</p>
-                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Matriz de Níveis do Estudante (R1 a R5)</h3>
                 </div>
                 <button onclick="closeNiveisModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg text-lg">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Esta classificação calcula automaticamente o seu nível com base na sua taxa global de acertos e direciona o foco ideal para simulados e questões:
+            </p>
+
             <div class="space-y-3">
-                <!-- R1 -->
-                <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/60 space-y-1.5">
+                <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-xl space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white bg-rose-600 px-2.5 py-0.5 rounded-full">R1 - Iniciante</span>
-                        <span class="text-[11px] font-semibold text-rose-700">&lt; 45% de acertos</span>
+                        <span class="text-xs font-bold text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200">R1 - Iniciante (&lt; 45% acertos)</span>
                     </div>
                     <p class="text-xs text-slate-700 font-medium">Está começando do zero ou ficou muito tempo sem estudar e precisa construir a base.</p>
-                    <div class="text-[11px] bg-white p-2 rounded-lg border border-rose-100 text-rose-900">
-                        <strong class="font-bold">Estratégia de Simulados:</strong> Simulados mais fáceis/básicos, focados em questões essenciais para criar ritmo e diagnosticar lacunas iniciais.
-                    </div>
+                    <p class="text-[11px] text-rose-900 font-semibold italic mt-1">Estratégia: Simulados mais fáceis/básicos, focados em criar ritmo e diagnosticar lacunas iniciais.</p>
                 </div>
 
-                <!-- R2 -->
-                <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/60 space-y-1.5">
+                <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white bg-amber-500 px-2.5 py-0.5 rounded-full">R2 - Intermediário</span>
-                        <span class="text-[11px] font-semibold text-amber-700">45% a 61% de acertos</span>
+                        <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">R2 - Intermediário (45% a 61% acertos)</span>
                     </div>
                     <p class="text-xs text-slate-700 font-medium">Já viu boa parte do conteúdo, mas ainda tem lacunas e trava na hora de resolver questões.</p>
-                    <div class="text-[11px] bg-white p-2 rounded-lg border border-amber-100 text-amber-900">
-                        <strong class="font-bold">Estratégia de Simulados:</strong> Simulados de dificuldade leve a moderada, voltados para consolidar a base e praticar o formato de prova.
-                    </div>
+                    <p class="text-[11px] text-amber-900 font-semibold italic mt-1">Estratégia: Simulados de dificuldade leve a moderada, voltados para consolidar a base e praticar o formato de prova.</p>
                 </div>
 
-                <!-- R3 -->
-                <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/60 space-y-1.5">
+                <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white bg-sky-600 px-2.5 py-0.5 rounded-full">R3 - Avançado</span>
-                        <span class="text-[11px] font-semibold text-sky-700">62% a 75% de acertos</span>
+                        <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-200">R3 - Avançado (62% a 75% acertos)</span>
                     </div>
                     <p class="text-xs text-slate-700 font-medium">Já tem boa base teórica, mas ainda erra por desatenção ou trava nas questões difíceis.</p>
-                    <div class="text-[11px] bg-white p-2 rounded-lg border border-sky-100 text-sky-900">
-                        <strong class="font-bold">Estratégia de Simulados:</strong> Simulados intermediários a difíceis, exigindo mais resistência, gestão de tempo e refinamento.
-                    </div>
+                    <p class="text-[11px] text-blue-900 font-semibold italic mt-1">Estratégia: Simulados intermediários a difíceis, exigindo mais resistência, gestão de tempo e refinamento.</p>
                 </div>
 
-                <!-- R4 -->
-                <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-1.5">
+                <div class="bg-indigo-50 border border-indigo-200 p-3.5 rounded-xl space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white bg-indigo-600 px-2.5 py-0.5 rounded-full">R4 - Muito Avançado</span>
-                        <span class="text-[11px] font-semibold text-indigo-700">76% a 87% de acertos</span>
+                        <span class="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full border border-indigo-200">R4 - Muito Avançado (76% a 87% acertos)</span>
                     </div>
                     <p class="text-xs text-slate-700 font-medium">Desempenho alto e estável, já próximo da nota de corte.</p>
-                    <div class="text-[11px] bg-white p-2 rounded-lg border border-indigo-100 text-indigo-900">
-                        <strong class="font-bold">Estratégia de Simulados:</strong> Simulados difíceis, focados em aumentar a consistência e lapidar detalhes.
-                    </div>
+                    <p class="text-[11px] text-indigo-900 font-semibold italic mt-1">Estratégia: Simulados difíceis, focados em aumentar a consistência e lapidar detalhes.</p>
                 </div>
 
-                <!-- R5 -->
-                <div class="p-3.5 rounded-xl border border-purple-200 bg-purple-50/60 space-y-1.5">
+                <div class="bg-purple-50 border border-purple-200 p-3.5 rounded-xl space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white bg-purple-600 px-2.5 py-0.5 rounded-full">R5 - Nível Máximo</span>
-                        <span class="text-[11px] font-semibold text-purple-700">&ge; 88% de acertos</span>
+                        <span class="text-xs font-bold text-purple-800 bg-purple-100 px-2.5 py-0.5 rounded-full border border-purple-200">R5 - Nível Máximo (&ge; 88% acertos)</span>
                     </div>
                     <p class="text-xs text-slate-700 font-medium">Estudante pronto para a prova, focado em alta performance e questões complexas.</p>
-                    <div class="text-[11px] bg-white p-2 rounded-lg border border-purple-100 text-purple-900">
-                        <strong class="font-bold">Estratégia de Simulados:</strong> Simulados mais difíceis da plataforma, voltados a blindar o desempenho contra pegadinhas e questões de nível elevado.
-                    </div>
+                    <p class="text-[11px] text-purple-900 font-semibold italic mt-1">Estratégia: Simulados mais difíceis da plataforma, voltados a blindar o desempenho contra pegadinhas.</p>
                 </div>
             </div>
 
             <div class="pt-2 flex justify-end">
-                <button onclick="closeNiveisModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow">
+                <button onclick="closeNiveisModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow">
                     Entendido
                 </button>
             </div>
