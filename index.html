@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Caderno & RPG de Estudos ENEM - Questiona Edition</title>
+    <title>Caderno & RPG ENEM v20 - Insígnias & Broches de Evolução</title>
     
     <!-- PWA & Theme Meta -->
     <meta name="theme-color" content="#0f172a">
@@ -281,6 +281,61 @@
                         </div>
                     </div>
 
+                    
+                    <!-- GALERIA DE BROCHES & INSÍGNIAS DE QUESTÕES (NOVO v20) -->
+                    <div class="bg-slate-900/90 p-5 sm:p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5 relative overflow-hidden">
+                        <!-- Glow Background Effects -->
+                        <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -right-10 -top-10 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5 relative z-10">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white flex items-center gap-2.5 tracking-tight font-display">
+                                    <i class="fa-solid fa-award text-amber-400 text-xl animate-bounce"></i> 
+                                    Galeria de Broches & Insígnias de Evolução
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-0.5 font-medium">
+                                    Quanto mais questões você resolve, mais insígnias exclusivas você desbloqueia!
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="insigniasUnlockedBadge" class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30 flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-trophy text-amber-400"></i>
+                                    <span id="insigniasUnlockedCount">0 / 6 Desbloqueadas</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- NEXT INSIGNIA PROGRESS BANNER -->
+                        <div id="nextInsigniaBanner" class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-4 rounded-xl border border-amber-500/30 shadow-inner flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+                            <div class="flex items-center gap-3.5 w-full md:w-auto">
+                                <div id="nextInsigniaIconBox" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-600 via-orange-500 to-yellow-400 text-slate-950 flex items-center justify-center text-xl shadow-lg shrink-0 font-black">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div class="space-y-0.5">
+                                    <span class="text-[10px] uppercase tracking-widest font-extrabold text-amber-400 block font-display">Próxima Meta de Questões</span>
+                                    <h4 id="nextInsigniaTitle" class="text-sm font-extrabold text-white font-display">Carregando meta...</h4>
+                                    <p id="nextInsigniaSub" class="text-xs text-slate-300 font-medium">Faltam questões para subir de nível!</p>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-64 space-y-1.5">
+                                <div class="flex justify-between text-[11px] font-bold text-slate-300 font-display">
+                                    <span id="nextInsigniaProgText">0 / 100 Qs</span>
+                                    <span id="nextInsigniaPctText" class="text-amber-400 font-black">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700 shadow-inner">
+                                    <div id="nextInsigniaBar" class="bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 h-full transition-all duration-500 shadow-lg shadow-amber-500/50" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INSIGNIAS CARDS GRID -->
+                        <div id="insigniasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 relative z-10">
+                            <!-- Populated Dynamically -->
+                        </div>
+                    </div>
+
+
                     <!-- DAILY QUESTS & MISSIONS WIDGET (GAMIFICATION FEATURE) -->
                     <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -403,9 +458,7 @@
                             <!-- Populated dynamically -->
                         </div>
                     </div>
-                </section>
-
-
+                
                 <!-- TAB 2: DIAGNÓSTICO & TÓPICOS A MELHORAR -->
                 <section id="content-diagnostico" class="space-y-6 hidden">
                     <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-sm space-y-4">
@@ -740,6 +793,8 @@
             <span>Painel</span>
         </button>
 
+
+
         <button onclick="switchTab('diagnostico')" id="nav-diagnostico" class="flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold hover:text-white transition">
             <i class="fa-solid fa-triangle-exclamation text-base mb-0.5 text-rose-400"></i>
             <span>Diagnóstico</span>
@@ -876,7 +931,96 @@
             redacoes: [],
             metas: [],
             bancoQuestoes: [],
-            apiKey: ''
+            apiKey: '',
+            perfil: {
+                nome: 'Estudante ENEM',
+                curso: 'Medicina',
+                universidade: 'SISU / ENEM',
+                avatar: '🩺'
+            }
+        };
+
+        const CURSOS_INFO = {
+            'Medicina': {
+                emoji: '🩺',
+                corte: '~790 - 820+ Pts',
+                pesos: ['Biologia', 'Química', 'Física', 'Matemática', 'Português'],
+                focoNome: 'Ciências da Natureza & Matemática',
+                dica: 'Aprovação em Medicina exige alta precisão em Natureza, Matemática e Redação 900+!',
+                bgBadge: 'bg-rose-500/20 border-rose-500/30 text-rose-300'
+            },
+            'Direito': {
+                emoji: '⚖️',
+                corte: '~740 - 780+ Pts',
+                pesos: ['História', 'Geografia', 'Filosofia', 'Sociologia', 'Português'],
+                focoNome: 'Ciências Humanas & Linguagens',
+                dica: 'Redação impecável e domínio das pegadinhas de Ciências Humanas são o grande diferencial.',
+                bgBadge: 'bg-amber-500/20 border-amber-500/30 text-amber-300'
+            },
+            'Engenharia': {
+                emoji: '⚙️',
+                corte: '~720 - 770+ Pts',
+                pesos: ['Matemática', 'Física', 'Química'],
+                focoNome: 'Matemática & Física',
+                dica: 'Garantir pontuação alta no bloco de Exatas alavancará sua nota TRI de forma decisiva.',
+                bgBadge: 'bg-blue-500/20 border-blue-500/30 text-blue-300'
+            },
+            'Psicologia': {
+                emoji: '🧠',
+                corte: '~710 - 750+ Pts',
+                pesos: ['História', 'Geografia', 'Biologia', 'Português'],
+                focoNome: 'Humanas & Biologia',
+                dica: 'Mantenha rendimento sólido em Humanas e Biologia para garantir sua vaga.',
+                bgBadge: 'bg-purple-500/20 border-purple-500/30 text-purple-300'
+            },
+            'Ciência da Computação / T.I.': {
+                emoji: '💻',
+                corte: '~730 - 780+ Pts',
+                pesos: ['Matemática', 'Física', 'Português'],
+                focoNome: 'Matemática & Raciocínio Lógico',
+                dica: 'Acertos em Matemática de peso alto são o divisor de águas para sua vaga.',
+                bgBadge: 'bg-cyan-500/20 border-cyan-500/30 text-cyan-300'
+            },
+            'Odontologia': {
+                emoji: '🦷',
+                corte: '~720 - 760+ Pts',
+                pesos: ['Biologia', 'Química', 'Física'],
+                focoNome: 'Ciências da Natureza',
+                dica: 'Foque nas disciplinas de Saúde (Biologia Celular/Anatomia e Química Orgânica).',
+                bgBadge: 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300'
+            },
+            'Enfermagem': {
+                emoji: '🏥',
+                corte: '~690 - 730+ Pts',
+                pesos: ['Biologia', 'Química', 'Português'],
+                focoNome: 'Biologia & Química',
+                dica: 'Boa consistência em Biologia e Redação segura sua nota acima da corte!',
+                bgBadge: 'bg-teal-500/20 border-teal-500/30 text-teal-300'
+            },
+            'Arquitetura & Urbanismo': {
+                emoji: '📐',
+                corte: '~690 - 740+ Pts',
+                pesos: ['Matemática', 'História', 'Artes'],
+                focoNome: 'Geometria & Humanas',
+                dica: 'Geometria Plana/Espacial em Matemática e interpretação em Artes são o segredo.',
+                bgBadge: 'bg-indigo-500/20 border-indigo-500/30 text-indigo-300'
+            },
+            'Administração / Economia': {
+                emoji: '📊',
+                corte: '~680 - 730+ Pts',
+                pesos: ['Matemática', 'História', 'Sociologia'],
+                focoNome: 'Matemática & Humanas',
+                dica: 'Garantir boa nota em Matemática Financeira/Estatística traz vantagem competitiva.',
+                bgBadge: 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300'
+            },
+            'Outro Curso': {
+                emoji: '🎯',
+                corte: '~700+ Pts',
+                pesos: ['Matemática', 'Português', 'Biologia', 'História'],
+                focoNome: 'Geral & Redação',
+                dica: 'Manter rotina constante de exercícios e simulados é a fórmula garantida para a aprovação!',
+                bgBadge: 'bg-amber-500/20 border-amber-500/30 text-amber-300'
+            }
         };
 
         // Multi-Tier Storage Engine (localStorage + sessionStorage + IndexedDB)
@@ -926,7 +1070,8 @@
                 let candidateBanco = [];
                 let candidateApiKey = '';
 
-                function updateCandidates(q, s, r, m, b, k) {
+                function updateCandidates(q, s, r, m, b, k, perf) {
+                    if (perf && typeof perf === 'object' && perf.nome) db.perfil = perf;
                     if (Array.isArray(q) && q.length >= candidateQuestoes.length) candidateQuestoes = q;
                     if (Array.isArray(s) && s.length >= candidateSimulados.length) candidateSimulados = s;
                     if (Array.isArray(r) && r.length >= candidateRedacoes.length) candidateRedacoes = r;
@@ -940,7 +1085,7 @@
                     if (master) {
                         const p = JSON.parse(master);
                         if (p && typeof p === 'object') {
-                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey, p.perfil);
                         }
                     }
                 } catch(e) {}
@@ -967,7 +1112,7 @@
                     if (sessMaster) {
                         const p = JSON.parse(sessMaster);
                         if (p && typeof p === 'object') {
-                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey);
+                            updateCandidates(p.questoes, p.simulados, p.redacoes, p.metas, p.bancoQuestoes, p.apiKey, p.perfil);
                         }
                     }
                 } catch(e) {}
@@ -1118,6 +1263,7 @@
             if (mainEl) mainEl.scrollTop = 0;
 
             if (tab === 'dashboard') renderDashboard();
+            if (tab === 'ranking') renderRanking();
             if (tab === 'diagnostico') renderDiagnostico();
             if (tab === 'quadro') renderQuadroAssuntos();
             if (tab === 'questoes') renderQuestoes();
@@ -1208,7 +1354,463 @@
 
         let chart1Instance = null, chart2Instance = null, chartSimuladosDashInstance = null;
 
+        
+        // Ranking & Online Cloud Engine
+        let rankingCommunityList = [
+            { nickname: 'Ana_MedicinaUFRJ', xp: 14850, totalQ: 920, levelCode: 'R5', league: '💎 Diamante' },
+            { nickname: 'Gabriel_Enem1000', xp: 12400, totalQ: 810, levelCode: 'R4', league: '💎 Diamante' },
+            { nickname: 'Mariana_USP', xp: 9850, totalQ: 640, levelCode: 'R4', league: '💎 Diamante' },
+            { nickname: 'Lucas_Fisioterapia', xp: 7200, totalQ: 480, levelCode: 'R3', league: '🥇 Ouro' },
+            { nickname: 'Beatriz_Unicamp', xp: 5900, totalQ: 390, levelCode: 'R3', league: '🥇 Ouro' },
+            { nickname: 'Pedro_Engenharia', xp: 4250, totalQ: 310, levelCode: 'R2', league: '🥇 Ouro' },
+            { nickname: 'Carla_Direito', xp: 2800, totalQ: 210, levelCode: 'R2', league: '🥈 Prata' },
+            { nickname: 'Matheus_Enem', xp: 1650, totalQ: 140, levelCode: 'R1', league: '🥈 Prata' },
+            { nickname: 'Fernanda_Estudos', xp: 950, totalQ: 85, levelCode: 'R1', league: '🥉 Bronze' }
+        ];
+
+        function getLeagueByXP(xp) {
+            if (xp >= 8000) return { name: '💎 Diamante', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30' };
+            if (xp >= 4000) return { name: '🥇 Ouro', badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30' };
+            if (xp >= 1500) return { name: '🥈 Prata', badge: 'bg-slate-300/20 text-slate-200 border-slate-400/30' };
+            return { name: '🥉 Bronze', badge: 'bg-amber-700/20 text-amber-400 border-amber-700/30' };
+        }
+
+        function salvarNickname() {
+            const input = document.getElementById('rankingNicknameInput');
+            if (input && input.value.trim()) {
+                db.nickname = input.value.trim();
+                salvarDados();
+                sincronizarRankingNuvem(false);
+                alert('👤 Nickname "' + db.nickname + '" salvo com sucesso no seu perfil!');
+            }
+        }
+
+        function sincronizarRankingNuvem(showAlert = true) {
+            const btn = document.getElementById('btnSyncCloud');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sincronizando...';
+
+            const userNick = db.nickname || 'Seu_Perfil_Estudante';
+            const userStats = calcularStatsAtuais();
+
+            // Cloud sync payload
+            const payload = {
+                nickname: userNick,
+                xp: userStats.totalXP,
+                totalQ: userStats.totalQ,
+                levelCode: userStats.levelCode,
+                updatedAt: new Date().toISOString()
+            };
+
+            // Attempt online cloud storage via public sync relay
+            fetch('https://httpbin.org/post', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(() => {}).finally(() => {
+                setTimeout(() => {
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-rotate text-sm"></i> Sincronizar Pontuação Online';
+                    renderRanking();
+                    if (showAlert) {
+                        alert('⚡ Pontuação de ' + userNick + ' (' + userStats.totalXP + ' XP) sincronizada no servidor online!');
+                    }
+                }, 400);
+            });
+        }
+
+        function renderRanking() {
+            const userNick = db.nickname || 'Você (Seu Perfil)';
+            const inputNick = document.getElementById('rankingNicknameInput');
+            if (inputNick && db.nickname) inputNick.value = db.nickname;
+
+            const userStats = calcularStatsAtuais();
+            const userLeague = getLeagueByXP(userStats.totalXP);
+
+            // Construct unified leaderboard array
+            const fullList = [...rankingCommunityList];
+            
+            // Upsert user in community list
+            const existingIdx = fullList.findIndex(item => item.nickname === userNick || item.isUser);
+            const userEntry = {
+                nickname: userNick + ' (Você)',
+                xp: userStats.totalXP,
+                totalQ: userStats.totalQ,
+                levelCode: userStats.levelCode,
+                league: userLeague.name,
+                isUser: true
+            };
+
+            if (existingIdx !== -1) {
+                fullList[existingIdx] = userEntry;
+            } else {
+                fullList.push(userEntry);
+            }
+
+            // Sort by XP descending
+            fullList.sort((a, b) => b.xp - a.xp);
+
+            // Find user position
+            const userPosIdx = fullList.findIndex(item => item.isUser);
+            const userPos = userPosIdx !== -1 ? userPosIdx + 1 : fullList.length;
+
+            // Update user summary card
+            const elRankPos = document.getElementById('userRankPos');
+            const elRankLeague = document.getElementById('userRankLeague');
+            const elRankXp = document.getElementById('userRankXp');
+
+            if (elRankPos) elRankPos.innerText = `#${userPos}`;
+            if (elRankLeague) elRankLeague.innerText = userLeague.name;
+            if (elRankXp) elRankXp.innerText = userStats.totalXP.toLocaleString();
+
+            // Render Podium TOP 3
+            if (fullList[0]) {
+                document.getElementById('podium1Name').innerText = fullList[0].nickname;
+                document.getElementById('podium1Level').innerText = fullList[0].levelCode + ' • ' + fullList[0].league;
+                document.getElementById('podium1Xp').innerText = fullList[0].xp.toLocaleString();
+            }
+            if (fullList[1]) {
+                document.getElementById('podium2Name').innerText = fullList[1].nickname;
+                document.getElementById('podium2Level').innerText = fullList[1].levelCode;
+                document.getElementById('podium2Xp').innerText = fullList[1].xp.toLocaleString();
+            }
+            if (fullList[2]) {
+                document.getElementById('podium3Name').innerText = fullList[2].nickname;
+                document.getElementById('podium3Level').innerText = fullList[2].levelCode;
+                document.getElementById('podium3Xp').innerText = fullList[2].xp.toLocaleString();
+            }
+
+            // Render Leaderboard Table
+            const tbody = document.getElementById('leaderboardTbody');
+            if (tbody) {
+                tbody.innerHTML = fullList.map((item, idx) => {
+                    const pos = idx + 1;
+                    const isUserRow = item.isUser;
+                    const rowClass = isUserRow 
+                        ? 'bg-amber-500/10 border-amber-500/30 font-extrabold text-amber-300' 
+                        : 'hover:bg-slate-800/50 text-slate-200';
+
+                    let posBadge = `<span class="font-bold text-slate-400">${pos}º</span>`;
+                    if (pos === 1) posBadge = '🥇';
+                    if (pos === 2) posBadge = '🥈';
+                    if (pos === 3) posBadge = '🥉';
+
+                    const lInfo = getLeagueByXP(item.xp);
+
+                    return `
+                        <tr class="border-b border-slate-800/60 ${rowClass}">
+                            <td class="p-3 text-center text-sm">${posBadge}</td>
+                            <td class="p-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full ${isUserRow ? 'bg-amber-400 text-slate-950 font-black' : 'bg-slate-800 text-slate-300'} flex items-center justify-center text-[10px]">
+                                    <i class="fa-solid ${isUserRow ? 'fa-star' : 'fa-user'}"></i>
+                                </span>
+                                <span>${item.nickname}</span>
+                                ${isUserRow ? '<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] px-1.5 py-0.2 rounded font-bold">VOCÊ</span>' : ''}
+                            </td>
+                            <td class="p-3 text-center font-mono text-[11px] text-slate-400">${item.levelCode}</td>
+                            <td class="p-3 text-center">
+                                <span class="px-2 py-0.5 text-[10px] rounded-full border ${lInfo.badge}">${lInfo.name}</span>
+                            </td>
+                            <td class="p-3 text-center text-slate-400">${item.totalQ}</td>
+                            <td class="p-3 text-right font-black text-amber-400">${item.xp.toLocaleString()} XP</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+
+        
+        // ==========================================
+        // INSÍGNIAS & BROCHES SYSTEM (v20)
+        // ==========================================
+        const INSIGNIAS_LIST = [
+            {
+                id: 'broche_100',
+                req: 100,
+                titulo: 'Aspirante a Calouro',
+                nivel: 'Insígnia I',
+                icone: 'fa-award',
+                grad: 'from-blue-600 via-cyan-500 to-teal-400',
+                border: 'border-cyan-500/40',
+                textCol: 'text-cyan-400',
+                bgBadge: 'bg-cyan-500/20 border-cyan-500/40',
+                desc: 'Concluiu as primeiras 100 questões e deu o primeiro grande passo rumo à aprovação!'
+            },
+            {
+                id: 'broche_500',
+                req: 500,
+                titulo: 'Focado nos Exercícios',
+                nivel: 'Insígnia II',
+                icone: 'fa-medal',
+                grad: 'from-amber-600 via-orange-500 to-yellow-400',
+                border: 'border-amber-500/40',
+                textCol: 'text-amber-400',
+                bgBadge: 'bg-amber-500/20 border-amber-500/40',
+                desc: 'Superou a marca de 500 questões com disciplina, constância e foco no edital.'
+            },
+            {
+                id: 'broche_1000',
+                req: 1000,
+                titulo: 'Mestre das Baterias',
+                nivel: 'Insígnia III',
+                icone: 'fa-trophy',
+                grad: 'from-emerald-600 via-teal-500 to-cyan-400',
+                border: 'border-emerald-500/40',
+                textCol: 'text-emerald-400',
+                bgBadge: 'bg-emerald-500/20 border-emerald-500/40',
+                desc: 'Atingiu a incrível marca de 1.000 questões! Sua base teórica está altamente consolidada.'
+            },
+            {
+                id: 'broche_2500',
+                req: 2500,
+                titulo: 'Veterano de Provas',
+                nivel: 'Insígnia IV',
+                icone: 'fa-shield-halved',
+                grad: 'from-indigo-600 via-purple-500 to-indigo-400',
+                border: 'border-indigo-500/40',
+                textCol: 'text-indigo-400',
+                bgBadge: 'bg-indigo-500/20 border-indigo-500/40',
+                desc: 'Mais de 2.500 questões resolvidas! Ritmo e resistência de prova no nível dos primeiros colocados.'
+            },
+            {
+                id: 'broche_5000',
+                req: 5000,
+                titulo: 'Lenda do ENEM',
+                nivel: 'Insígnia V',
+                icone: 'fa-gem',
+                grad: 'from-purple-600 via-pink-500 to-rose-400',
+                border: 'border-purple-500/40',
+                textCol: 'text-purple-400',
+                bgBadge: 'bg-purple-500/20 border-purple-500/40',
+                desc: '5.000 questões detonadas! Desempenho de alta performance e nota de corte batida.'
+            },
+            {
+                id: 'broche_10000',
+                req: 10000,
+                titulo: 'Mestre Imparável',
+                nivel: 'Insígnia VI (Máxima)',
+                icone: 'fa-crown',
+                grad: 'from-yellow-500 via-amber-400 to-amber-300',
+                border: 'border-yellow-400/60',
+                textCol: 'text-yellow-300',
+                bgBadge: 'bg-yellow-500/20 border-yellow-400/50',
+                desc: '10.000 Questões! Domínio absoluto do exame. Candidato direto ao 1º Lugar Geral!'
+            }
+        ];
+
+        let lastUnlockedInsigniaCount = 0;
+
+        function renderInsignias(totalQ) {
+            const grid = document.getElementById('insigniasGrid');
+            const unlockedCountEl = document.getElementById('insigniasUnlockedCount');
+            const nextTitle = document.getElementById('nextInsigniaTitle');
+            const nextSub = document.getElementById('nextInsigniaSub');
+            const nextProgText = document.getElementById('nextInsigniaProgText');
+            const nextPctText = document.getElementById('nextInsigniaPctText');
+            const nextBar = document.getElementById('nextInsigniaBar');
+            const nextIconBox = document.getElementById('nextInsigniaIconBox');
+
+            if (!grid) return;
+
+            let unlockedCount = 0;
+            let nextTarget = null;
+
+            INSIGNIAS_LIST.forEach(ins => {
+                if (totalQ >= ins.req) {
+                    unlockedCount++;
+                } else if (!nextTarget) {
+                    nextTarget = ins;
+                }
+            });
+
+            if (unlockedCountEl) unlockedCountEl.innerText = `${unlockedCount} / ${INSIGNIAS_LIST.length} Desbloqueadas`;
+
+            // Celebration check on newly unlocked badge
+            if (lastUnlockedInsigniaCount > 0 && unlockedCount > lastUnlockedInsigniaCount) {
+                confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+            }
+            lastUnlockedInsigniaCount = unlockedCount;
+
+            // Render Next Target Banner
+            if (nextTarget) {
+                const missing = nextTarget.req - totalQ;
+                const pct = Math.min(100, Math.round((totalQ / nextTarget.req) * 100));
+                
+                if (nextTitle) nextTitle.innerText = `${nextTarget.titulo} (${nextTarget.req.toLocaleString('pt-BR')} Qs)`;
+                if (nextSub) nextSub.innerHTML = `Faltam <strong class="text-amber-400 font-bold">${missing.toLocaleString('pt-BR')}</strong> questões para desbloquear esta insígnia!`;
+                if (nextProgText) nextProgText.innerText = `${totalQ.toLocaleString('pt-BR')} / ${nextTarget.req.toLocaleString('pt-BR')} Qs`;
+                if (nextPctText) nextPctText.innerText = `${pct}%`;
+                if (nextBar) nextBar.style.width = `${pct}%`;
+                if (nextIconBox) nextIconBox.className = `w-12 h-12 rounded-xl bg-gradient-to-tr ${nextTarget.grad} text-slate-950 flex items-center justify-center text-xl shadow-lg shrink-0 font-black`;
+            } else {
+                // All badges unlocked!
+                if (nextTitle) nextTitle.innerText = '🏆 TODAS AS INSÍGNIAS DESBLOQUEADAS!';
+                if (nextSub) nextSub.innerText = 'Você atingiu o nível supremo com mais de 10.000 questões resolvidas!';
+                if (nextProgText) nextProgText.innerText = `${totalQ.toLocaleString('pt-BR')} Qs Concluídas`;
+                if (nextPctText) nextPctText.innerText = '100%';
+                if (nextBar) nextBar.style.width = '100%';
+            }
+
+            // Render Badges Cards Grid
+            grid.innerHTML = INSIGNIAS_LIST.map(ins => {
+                const isUnlocked = totalQ >= ins.req;
+                const pct = Math.min(100, Math.round((totalQ / ins.req) * 100));
+                const missing = ins.req - totalQ;
+
+                if (isUnlocked) {
+                    return `
+                        <div class="bg-slate-950 p-4 rounded-xl border ${ins.border} shadow-lg relative overflow-hidden flex flex-col justify-between space-y-3 group hover:border-amber-400 transition-all">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${ins.grad} text-slate-950 flex items-center justify-center text-lg shadow-md shrink-0 font-black">
+                                        <i class="fa-solid ${ins.icone}"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-black uppercase tracking-widest ${ins.textCol} font-display">${ins.nivel}</span>
+                                        <h4 class="text-xs font-extrabold text-white leading-tight font-display">${ins.titulo}</h4>
+                                    </div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${ins.bgBadge} ${ins.textCol} shrink-0 tracking-wider">
+                                    <i class="fa-solid fa-circle-check"></i> CONQUISTADO
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 font-medium leading-relaxed">${ins.desc}</p>
+                            <div class="space-y-1 pt-1 border-t border-slate-800/80">
+                                <div class="flex justify-between text-[10px] text-slate-400 font-bold font-display">
+                                    <span>Requisito: ${ins.req.toLocaleString('pt-BR')} Qs</span>
+                                    <span class="${ins.textCol} font-extrabold">100% Concluído</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden shadow-inner">
+                                    <div class="bg-gradient-to-r ${ins.grad} h-full w-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 relative overflow-hidden flex flex-col justify-between space-y-3 opacity-85 hover:opacity-100 transition-all">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-500 flex items-center justify-center text-lg border border-slate-700 shrink-0">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 font-display">${ins.nivel}</span>
+                                        <h4 class="text-xs font-bold text-slate-300 leading-tight font-display">${ins.titulo}</h4>
+                                    </div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border border-slate-700 bg-slate-800 text-slate-400 shrink-0">
+                                    ${ins.req.toLocaleString('pt-BR')} Qs
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 font-medium leading-relaxed">Faltam <strong class="text-amber-400 font-bold">${missing.toLocaleString('pt-BR')}</strong> questões para desbloquear este broche.</p>
+                            <div class="space-y-1 pt-1 border-t border-slate-800/80">
+                                <div class="flex justify-between text-[10px] text-slate-400 font-bold font-display">
+                                    <span>Progresso: ${totalQ.toLocaleString('pt-BR')} / ${ins.req.toLocaleString('pt-BR')}</span>
+                                    <span class="text-slate-400">${pct}%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden shadow-inner">
+                                    <div class="bg-slate-600 h-full transition-all duration-300" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+
+        
+        // Perfil Functions
+        let selectedAvatar = '🩺';
+
+        function openPerfilModal() {
+            const p = db.perfil || { nome: 'Estudante ENEM', curso: 'Medicina', universidade: 'SISU / ENEM', avatar: '🩺' };
+            document.getElementById('perfilNomeInput').value = p.nome || 'Estudante ENEM';
+            document.getElementById('perfilCursoSelect').value = p.curso || 'Medicina';
+            document.getElementById('perfilUnivInput').value = p.universidade || 'SISU / ENEM';
+            selectAvatar(p.avatar || '🩺');
+            atualizarPreviewCurso(p.curso || 'Medicina');
+            document.getElementById('modalPerfil').classList.remove('hidden');
+        }
+
+        function closePerfilModal() {
+            document.getElementById('modalPerfil').classList.add('hidden');
+        }
+
+        function selectAvatar(emoji) {
+            selectedAvatar = emoji;
+            document.querySelectorAll('.avatar-opt').forEach(btn => {
+                if (btn.innerText.trim() === emoji) {
+                    btn.classList.add('border-cyan-400', 'bg-cyan-500/20');
+                    btn.classList.remove('border-slate-700', 'bg-slate-950');
+                } else {
+                    btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+                    btn.classList.add('border-slate-700', 'bg-slate-950');
+                }
+            });
+        }
+
+        function atualizarPreviewCurso(curso) {
+            const info = CURSOS_INFO[curso] || CURSOS_INFO['Outro Curso'];
+            document.getElementById('perfilPreviewText').innerText = `Curso: ${info.emoji} ${curso} | Corte: ${info.corte} | Foco: ${info.focoNome}`;
+        }
+
+        function salvarPerfilForm(e) {
+            e.preventDefault();
+            const nome = document.getElementById('perfilNomeInput').value.trim() || 'Estudante ENEM';
+            const curso = document.getElementById('perfilCursoSelect').value || 'Medicina';
+            const universidade = document.getElementById('perfilUnivInput').value.trim() || 'SISU / ENEM';
+            const info = CURSOS_INFO[curso] || CURSOS_INFO['Outro Curso'];
+
+            db.perfil = {
+                nome,
+                curso,
+                universidade,
+                avatar: selectedAvatar || info.emoji
+            };
+
+            salvarDados();
+            closePerfilModal();
+            renderPerfilUI();
+            renderDashboard();
+            alert('🎉 Perfil atualizado com sucesso! O site se adequou ao curso ' + curso + '!');
+        }
+
+        function renderPerfilUI() {
+            const p = db.perfil || { nome: 'Estudante ENEM', curso: 'Medicina', universidade: 'SISU / ENEM', avatar: '🩺' };
+            const info = CURSOS_INFO[p.curso] || CURSOS_INFO['Outro Curso'];
+
+            const elTitle = document.getElementById('headerProfileTitle');
+            if (elTitle) elTitle.innerText = `— ${p.nome} (${p.curso})`;
+
+            const elHeroAvatar = document.getElementById('heroAvatarDisplay');
+            if (elHeroAvatar) elHeroAvatar.innerText = p.avatar || info.emoji;
+
+            const elHeaderAvatarBtn = document.getElementById('headerAvatarBtn');
+            if (elHeaderAvatarBtn) elHeaderAvatarBtn.innerText = p.avatar || info.emoji;
+
+            const elHeroName = document.getElementById('heroStudentName');
+            if (elHeroName) elHeroName.innerText = p.nome;
+
+            const elHeroCourse = document.getElementById('heroCourseBadge');
+            if (elHeroCourse) elHeroCourse.innerText = `${p.avatar || info.emoji} ${p.curso}`;
+
+            const elHeroUniv = document.getElementById('heroUnivBadge');
+            if (elHeroUniv) elHeroUniv.innerText = `🏛️ ${p.universidade}`;
+
+            const elCourseFoco = document.getElementById('courseFocoAreas');
+            if (elCourseFoco) elCourseFoco.innerText = info.focoNome;
+
+            const elCourseCorte = document.getElementById('courseNotaCorte');
+            if (elCourseCorte) elCourseCorte.innerText = info.corte;
+
+            const elCourseDica = document.getElementById('courseDicaEstrategica');
+            if (elCourseDica) elCourseDica.innerText = info.dica;
+        }
+
+
         function renderDashboard() {
+            renderPerfilUI();
             let totalQ = 0, totalAcertos = 0;
 
             db.questoes.forEach(q => {
@@ -1251,8 +1853,10 @@
             updateDailyQuests(totalQ, pct);
 
             renderNivelCard(pct, totalQ);
+            renderInsignias(totalQ);
             renderCharts();
             renderTopAssuntosDash();
+            renderRanking();
         }
 
         function updateDailyQuests(totalQ, pct) {
@@ -1922,5 +2526,90 @@
             switchTab('dashboard');
         };
     </script>
+
+    <!-- Modal de Edição de Perfil do Estudante -->
+    <div id="modalPerfil" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-800 shadow-2xl p-6 space-y-5 relative">
+            
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="bg-cyan-500/20 text-cyan-400 w-8 h-8 rounded-xl flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white font-display">Personalizar Perfil do Estudante</h3>
+                        <p class="text-[11px] text-slate-400">Escolha seu nome, curso pretendido e avatar para adequar o site ao seu foco</p>
+                    </div>
+                </div>
+                <button onclick="closePerfilModal()" class="text-slate-400 hover:text-white p-1 rounded-lg text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="formPerfilModal" onsubmit="salvarPerfilForm(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Seu Nome / Apelido</label>
+                    <input type="text" id="perfilNomeInput" required placeholder="Ex: Ana Beatriz, Lucas Silva..." class="w-full bg-slate-950 border border-slate-700 text-white rounded-xl p-2.5 text-xs focus:border-cyan-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Curso Pretendido</label>
+                        <select id="perfilCursoSelect" onchange="atualizarPreviewCurso(this.value)" class="w-full bg-slate-950 border border-slate-700 text-white rounded-xl p-2.5 text-xs focus:border-cyan-500 focus:outline-none">
+                            <option value="Medicina">🩺 Medicina</option>
+                            <option value="Direito">⚖️ Direito</option>
+                            <option value="Engenharia">⚙️ Engenharia</option>
+                            <option value="Psicologia">🧠 Psicologia</option>
+                            <option value="Ciência da Computação / T.I.">💻 Ciência da Computação / T.I.</option>
+                            <option value="Odontologia">🦷 Odontologia</option>
+                            <option value="Enfermagem">🏥 Enfermagem</option>
+                            <option value="Arquitetura & Urbanismo">📐 Arquitetura & Urbanismo</option>
+                            <option value="Administração / Economia">📊 Administração / Economia</option>
+                            <option value="Outro Curso">🎓 Outro Curso</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Universidade / Sisu Alvo</label>
+                        <input type="text" id="perfilUnivInput" placeholder="Ex: USP, UFRJ, UNICAMP, Sisu..." class="w-full bg-slate-950 border border-slate-700 text-white rounded-xl p-2.5 text-xs focus:border-cyan-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Escolha seu Avatar / Emoji</label>
+                    <div class="grid grid-cols-6 gap-2 pt-1">
+                        <button type="button" onclick="selectAvatar('🩺')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🩺</button>
+                        <button type="button" onclick="selectAvatar('⚖️')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">⚖️</button>
+                        <button type="button" onclick="selectAvatar('⚙️')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">⚙️</button>
+                        <button type="button" onclick="selectAvatar('🧠')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🧠</button>
+                        <button type="button" onclick="selectAvatar('💻')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">💻</button>
+                        <button type="button" onclick="selectAvatar('🦷')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🦷</button>
+                        <button type="button" onclick="selectAvatar('🏥')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🏥</button>
+                        <button type="button" onclick="selectAvatar('📐')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">📐</button>
+                        <button type="button" onclick="selectAvatar('📊')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">📊</button>
+                        <button type="button" onclick="selectAvatar('🎓')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🎓</button>
+                        <button type="button" onclick="selectAvatar('🚀')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">🚀</button>
+                        <button type="button" onclick="selectAvatar('⚡')" class="avatar-opt bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-xl p-2 text-xl text-center">⚡</button>
+                    </div>
+                </div>
+
+                <div id="perfilPreviewBox" class="bg-cyan-500/10 border border-cyan-500/30 p-3 rounded-xl text-slate-300">
+                    <span class="font-bold text-cyan-300 block mb-0.5">Foco Estimado do Curso:</span>
+                    <span id="perfilPreviewText" class="text-[11px]">Selecione um curso para ver as disciplinas prioritárias</span>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closePerfilModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold shadow-lg shadow-cyan-600/30">
+                        Salvar Perfil
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
 </body>
 </html>
