@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Caderno & RPG ENEM v20 - Insígnias & Broches de Evolução</title>
+    <title>Caderno & RPG ENEM v22 - Insígnias Metálicas, Gemas & Baú Diário</title>
     
     <!-- PWA & Theme Meta -->
     <meta name="theme-color" content="#0f172a">
@@ -174,8 +174,17 @@
                 </div>
             </div>
 
-            <!-- Backup Controls -->
+            <!-- Backup & Gamer Controls -->
             <div class="flex items-center gap-1.5">
+                <button onclick="toggleAudio()" id="soundToggleBtn" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm font-display" title="Ativar/Desativar Efeitos de Áudio Gamer">
+                    <i class="fa-solid fa-volume-high text-cyan-300" id="soundIcon"></i>
+                    <span id="soundText" class="hidden md:inline">Som ON</span>
+                </button>
+
+                <button onclick="openPerfilModal()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-md shadow-purple-500/20 border border-purple-400/30 font-display">
+                    <span id="headerAvatarEmoji" class="text-xs sm:text-sm">🩺</span>
+                    <span id="headerProfileName" class="hidden sm:inline">Perfil</span>
+                </button>
                 <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-cyan-300 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="Baixar Backup .json">
                     <i class="fa-solid fa-download text-xs"></i> <span class="hidden sm:inline">Backup</span>
                 </button>
@@ -335,6 +344,29 @@
                         </div>
                     </div>
 
+
+                    <!-- DAILY REWARD CHEST WIDGET (GAMIFICATION FEATURE) -->
+                    <div id="dailyChestCard" class="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 p-5 rounded-2xl border border-purple-500/40 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-purple-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                            <div class="flex items-center gap-4 text-center sm:text-left">
+                                <div id="chestBoxIcon" onclick="abrirBauDiario()" title="Clique para resgatar seu Baú Diário" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-300 text-slate-950 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20 shrink-0 cursor-pointer transform hover:scale-110 transition duration-300">
+                                    <i id="chestIconInner" class="fa-solid fa-box-open animate-bounce"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-center sm:justify-start gap-2">
+                                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 rounded-full font-display">Bônus Diário Gamer</span>
+                                        <span id="chestStatusBadge" class="text-[10px] font-extrabold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full font-display">Disponível Hoje!</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-white font-display mt-1">Baú de Suprimentos Diário (+XP Bônus)</h3>
+                                    <p id="chestDesc" class="text-xs text-slate-300">Resgate seu baú diário gratuito para ganhar bônus instantâneo de XP e subir de nível mais rápido!</p>
+                                </div>
+                            </div>
+                            <button id="btnAbrirBau" onclick="abrirBauDiario()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-amber-500/20 transition transform active:scale-95 flex items-center justify-center gap-2 font-display shrink-0">
+                                <i class="fa-solid fa-key"></i> <span id="btnAbrirBauText">Abrir Baú (+XP)</span>
+                            </button>
+                        </div>
+                    </div>
 
                     <!-- DAILY QUESTS & MISSIONS WIDGET (GAMIFICATION FEATURE) -->
                     <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-md space-y-4">
@@ -1255,6 +1287,7 @@
             const activeSec = document.getElementById(`content-${tab}`);
             const activeNav = document.getElementById(`nav-${tab}`);
             if (activeSec) activeSec.classList.remove('hidden');
+            playClickSound();
             if (activeNav) {
                 activeNav.className = 'nav-item-active flex flex-col items-center justify-center w-full h-full text-[10px] font-semibold transition text-cyan-400 font-bold';
             }
@@ -1522,78 +1555,302 @@
         // ==========================================
         // INSÍGNIAS & BROCHES SYSTEM (v20)
         // ==========================================
+        // Web Audio Synthesizer Engine (Zero External Audio Files Needed)
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const soundText = document.getElementById('soundText');
+            const soundIcon = document.getElementById('soundIcon');
+            if (soundText) soundText.innerText = audioEnabled ? 'Som ON' : 'Som OFF';
+            if (soundIcon) soundIcon.className = audioEnabled ? 'fa-solid fa-volume-high text-cyan-300' : 'fa-solid fa-volume-xmark text-slate-400';
+            if (audioEnabled) playClickSound();
+        }
+
+        function playClickSound() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.05);
+            } catch(e) {}
+        }
+
+        function playXpSound() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.06);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + idx * 0.06 + 0.12);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.06);
+                    osc.stop(ctx.currentTime + idx * 0.06 + 0.12);
+                });
+            } catch(e) {}
+        }
+
+        function playChestSound() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const freqs = [659.25, 830.61, 987.77, 1318.51, 1661.22];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.07);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime + idx * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + idx * 0.07 + 0.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.07);
+                    osc.stop(ctx.currentTime + idx * 0.07 + 0.15);
+                });
+            } catch(e) {}
+        }
+
+        function playLevelUpSound() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const freqs = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + idx * 0.08 + 0.18);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.08);
+                    osc.stop(ctx.currentTime + idx * 0.08 + 0.18);
+                });
+            } catch(e) {}
+        }
+
+        function showFloatingXP(amountText, originElement) {
+            playXpSound();
+            try {
+                const pop = document.createElement('div');
+                pop.className = 'fixed font-black text-amber-300 text-lg sm:text-xl drop-shadow-[0_0_12px_rgba(245,158,11,0.9)] pointer-events-none z-50 transition-all duration-1000 font-display';
+                pop.innerHTML = `<i class="fa-solid fa-bolt text-amber-400"></i> ${amountText}`;
+                
+                let x = window.innerWidth / 2 - 50;
+                let y = window.innerHeight / 2 - 50;
+                if (originElement) {
+                    const rect = originElement.getBoundingClientRect();
+                    x = rect.left + rect.width / 2 - 40;
+                    y = rect.top - 10;
+                }
+                pop.style.left = `${x}px`;
+                pop.style.top = `${y}px`;
+                document.body.appendChild(pop);
+                
+                setTimeout(() => {
+                    pop.style.transform = 'translateY(-60px) scale(1.2)';
+                    pop.style.opacity = '0';
+                }, 50);
+                
+                setTimeout(() => {
+                    if (pop.parentNode) pop.parentNode.removeChild(pop);
+                }, 1050);
+            } catch(e) {}
+        }
+
+        // Daily Reward Chest Controls
+        function checkBauStatus() {
+            const lastDate = localStorage.getItem('enem_last_chest_date');
+            const today = new Date().toISOString().slice(0, 10);
+            const isAvailable = lastDate !== today;
+            
+            const statusBadge = document.getElementById('chestStatusBadge');
+            const btnText = document.getElementById('btnAbrirBauText');
+            const btnBox = document.getElementById('btnAbrirBau');
+            const chestIcon = document.getElementById('chestIconInner');
+            
+            if (isAvailable) {
+                if (statusBadge) {
+                    statusBadge.innerText = 'Disponível Hoje!';
+                    statusBadge.className = 'text-[10px] font-extrabold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full font-display';
+                }
+                if (btnText) btnText.innerText = 'Abrir Baú (+XP)';
+                if (btnBox) btnBox.disabled = false;
+                if (chestIcon) chestIcon.className = 'fa-solid fa-box-open animate-bounce';
+            } else {
+                if (statusBadge) {
+                    statusBadge.innerText = 'Coletado Hoje! ✓';
+                    statusBadge.className = 'text-[10px] font-extrabold text-slate-400 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full font-display';
+                }
+                if (btnText) btnText.innerText = 'Baú Coletado (Volte Amanhã)';
+                if (btnBox) btnBox.disabled = true;
+                if (chestIcon) chestIcon.className = 'fa-solid fa-box text-slate-500';
+            }
+        }
+
+        function abrirBauDiario() {
+            const lastDate = localStorage.getItem('enem_last_chest_date');
+            const today = new Date().toISOString().slice(0, 10);
+            if (lastDate === today) {
+                alert('🎁 Você já resgatou seu Baú de Suprimentos hoje! Volte amanhã para abrir o próximo baú!');
+                return;
+            }
+            
+            playChestSound();
+            localStorage.setItem('enem_last_chest_date', today);
+            
+            const rewardXP = [150, 200, 300, 500][Math.floor(Math.random() * 4)];
+            const bonusXpCurrent = Number(localStorage.getItem('enem_chest_bonus_xp') || '0');
+            localStorage.setItem('enem_chest_bonus_xp', String(bonusXpCurrent + rewardXP));
+            
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.5 } });
+            showFloatingXP(`+${rewardXP} XP BÔNUS!`, document.getElementById('dailyChestCard'));
+            
+            alert(`🎉 BAÚ DE SUPRIMENTOS ABERTO!
+
+Você ganhou +${rewardXP} XP Bônus Diário para acelerar sua subida de Nível e Patente!`);
+            
+            checkBauStatus();
+            renderDashboard();
+        }
+
+        // Expanded Insignias List (8 Noble Metals & Gemstones Tiers)
         const INSIGNIAS_LIST = [
             {
-                id: 'broche_100',
-                req: 100,
+                id: 'broche_50',
+                req: 50,
+                nomeMetal: 'Broche de Bronze',
                 titulo: 'Aspirante a Calouro',
-                nivel: 'Insígnia I',
-                icone: 'fa-award',
-                grad: 'from-blue-600 via-cyan-500 to-teal-400',
-                border: 'border-cyan-500/40',
-                textCol: 'text-cyan-400',
-                bgBadge: 'bg-cyan-500/20 border-cyan-500/40',
-                desc: 'Concluiu as primeiras 100 questões e deu o primeiro grande passo rumo à aprovação!'
+                nivel: 'Insígnia I - Bronze',
+                icone: 'fa-shield-halved',
+                grad: 'from-amber-800 via-amber-600 to-amber-700',
+                border: 'border-amber-600/60',
+                textCol: 'text-amber-400',
+                bgBadge: 'bg-amber-950/80',
+                desc: 'Concluiu as primeiras 50 questões! O primeiro metal da sua armadura acadêmica.'
+            },
+            {
+                id: 'broche_250',
+                req: 250,
+                nomeMetal: 'Broche de Prata',
+                titulo: 'Praticante Focado',
+                nivel: 'Insígnia II - Prata',
+                icone: 'fa-medal',
+                grad: 'from-slate-400 via-slate-200 to-slate-400',
+                border: 'border-slate-300/70',
+                textCol: 'text-slate-200',
+                bgBadge: 'bg-slate-900',
+                desc: 'Superou 250 questões com disciplina! Escudo de prata reluzente conquistado.'
             },
             {
                 id: 'broche_500',
                 req: 500,
-                titulo: 'Focado nos Exercícios',
-                nivel: 'Insígnia II',
-                icone: 'fa-medal',
-                grad: 'from-amber-600 via-orange-500 to-yellow-400',
-                border: 'border-amber-500/40',
-                textCol: 'text-amber-400',
-                bgBadge: 'bg-amber-500/20 border-amber-500/40',
-                desc: 'Superou a marca de 500 questões com disciplina, constância e foco no edital.'
+                nomeMetal: 'Broche de Ouro Imperial',
+                titulo: 'Mestre das Baterias',
+                nivel: 'Insígnia III - Ouro',
+                icone: 'fa-crown',
+                grad: 'from-yellow-500 via-amber-400 to-yellow-300',
+                border: 'border-yellow-400/80',
+                textCol: 'text-yellow-300',
+                bgBadge: 'bg-amber-950/90',
+                desc: '500 questões detonadas! Ouro puro da determinação nos treinos do ENEM.'
             },
             {
                 id: 'broche_1000',
                 req: 1000,
-                titulo: 'Mestre das Baterias',
-                nivel: 'Insígnia III',
-                icone: 'fa-trophy',
-                grad: 'from-emerald-600 via-teal-500 to-cyan-400',
-                border: 'border-emerald-500/40',
-                textCol: 'text-emerald-400',
-                bgBadge: 'bg-emerald-500/20 border-emerald-500/40',
-                desc: 'Atingiu a incrível marca de 1.000 questões! Sua base teórica está altamente consolidada.'
+                nomeMetal: 'Gema da Esmeralda',
+                titulo: 'Especialista em Retenção',
+                nivel: 'Insígnia IV - Esmeralda',
+                icone: 'fa-gem',
+                grad: 'from-emerald-600 via-emerald-400 to-teal-300',
+                border: 'border-emerald-400/80',
+                textCol: 'text-emerald-300',
+                bgBadge: 'bg-emerald-950/90',
+                desc: '1.000 questões! Lapidado na gema esmeralda da precisão e consistência.'
             },
             {
                 id: 'broche_2500',
                 req: 2500,
+                nomeMetal: 'Gema da Safira',
                 titulo: 'Veterano de Provas',
-                nivel: 'Insígnia IV',
-                icone: 'fa-shield-halved',
-                grad: 'from-indigo-600 via-purple-500 to-indigo-400',
-                border: 'border-indigo-500/40',
-                textCol: 'text-indigo-400',
-                bgBadge: 'bg-indigo-500/20 border-indigo-500/40',
-                desc: 'Mais de 2.500 questões resolvidas! Ritmo e resistência de prova no nível dos primeiros colocados.'
+                nivel: 'Insígnia V - Safira',
+                icone: 'fa-ring',
+                grad: 'from-blue-600 via-indigo-400 to-cyan-300',
+                border: 'border-cyan-400/80',
+                textCol: 'text-cyan-300',
+                bgBadge: 'bg-cyan-950/90',
+                desc: '2.500 questões! A sabedoria azul profunda da safira nos simulados.'
             },
             {
                 id: 'broche_5000',
                 req: 5000,
+                nomeMetal: 'Gema do Rubino',
+                titulo: 'Guardião do Conhecimento',
+                nivel: 'Insígnia VI - Rubí',
+                icone: 'fa-fire-flame-curved',
+                grad: 'from-rose-600 via-red-500 to-pink-400',
+                border: 'border-rose-400/80',
+                textCol: 'text-rose-300',
+                bgBadge: 'bg-rose-950/90',
+                desc: '5.000 questões! A chama ardente do rubí de quem domina todas as matérias.'
+            },
+            {
+                id: 'broche_7500',
+                req: 7500,
+                nomeMetal: 'Gema do Diamante',
                 titulo: 'Lenda do ENEM',
-                nivel: 'Insígnia V',
-                icone: 'fa-gem',
-                grad: 'from-purple-600 via-pink-500 to-rose-400',
-                border: 'border-purple-500/40',
-                textCol: 'text-purple-400',
-                bgBadge: 'bg-purple-500/20 border-purple-500/40',
-                desc: '5.000 questões detonadas! Desempenho de alta performance e nota de corte batida.'
+                nivel: 'Insígnia VII - Diamante',
+                icone: 'fa-diamond',
+                grad: 'from-cyan-200 via-sky-300 to-indigo-200',
+                border: 'border-sky-300/90',
+                textCol: 'text-sky-200',
+                bgBadge: 'bg-sky-950/90',
+                desc: '7.500 questões! Inquebrável como o diamante. Candidato de topo no Sisu!'
             },
             {
                 id: 'broche_10000',
                 req: 10000,
-                titulo: 'Mestre Imparável',
-                nivel: 'Insígnia VI (Máxima)',
-                icone: 'fa-crown',
-                grad: 'from-yellow-500 via-amber-400 to-amber-300',
-                border: 'border-yellow-400/60',
-                textCol: 'text-yellow-300',
-                bgBadge: 'bg-yellow-500/20 border-yellow-400/50',
-                desc: '10.000 Questões! Domínio absoluto do exame. Candidato direto ao 1º Lugar Geral!'
+                nomeMetal: 'Insígnia Mítica de Obsidiana',
+                titulo: 'Mestre Imparável / 1º Lugar',
+                nivel: 'Insígnia VIII - Obsidiana & Ouro',
+                icone: 'fa-trophy',
+                grad: 'from-purple-900 via-slate-900 to-amber-400',
+                border: 'border-amber-400 animate-pulse',
+                textCol: 'text-amber-300',
+                bgBadge: 'bg-purple-950/90',
+                desc: '10.000 questões! A coroa suprema de obsidiana negra e auréola dourada!'
             }
         ];
 
@@ -1608,8 +1865,6 @@
             const nextPctText = document.getElementById('nextInsigniaPctText');
             const nextBar = document.getElementById('nextInsigniaBar');
             const nextIconBox = document.getElementById('nextInsigniaIconBox');
-
-            if (!grid) return;
 
             let unlockedCount = 0;
             let nextTarget = null;
@@ -1626,7 +1881,8 @@
 
             // Celebration check on newly unlocked badge
             if (lastUnlockedInsigniaCount > 0 && unlockedCount > lastUnlockedInsigniaCount) {
-                confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+                playLevelUpSound();
+                confetti({ particleCount: 200, spread: 100, origin: { y: 0.5 } });
             }
             lastUnlockedInsigniaCount = unlockedCount;
 
@@ -1635,93 +1891,88 @@
                 const missing = nextTarget.req - totalQ;
                 const pct = Math.min(100, Math.round((totalQ / nextTarget.req) * 100));
                 
-                if (nextTitle) nextTitle.innerText = `${nextTarget.titulo} (${nextTarget.req.toLocaleString('pt-BR')} Qs)`;
-                if (nextSub) nextSub.innerHTML = `Faltam <strong class="text-amber-400 font-bold">${missing.toLocaleString('pt-BR')}</strong> questões para desbloquear esta insígnia!`;
+                if (nextTitle) nextTitle.innerText = `${nextTarget.nomeMetal} — ${nextTarget.titulo} (${nextTarget.req.toLocaleString('pt-BR')} Qs)`;
+                if (nextSub) nextSub.innerText = `Faltam apenas ${missing.toLocaleString('pt-BR')} questões para desbloquear este broche!`;
                 if (nextProgText) nextProgText.innerText = `${totalQ.toLocaleString('pt-BR')} / ${nextTarget.req.toLocaleString('pt-BR')} Qs`;
                 if (nextPctText) nextPctText.innerText = `${pct}%`;
                 if (nextBar) nextBar.style.width = `${pct}%`;
-                if (nextIconBox) nextIconBox.className = `w-12 h-12 rounded-xl bg-gradient-to-tr ${nextTarget.grad} text-slate-950 flex items-center justify-center text-xl shadow-lg shrink-0 font-black`;
+                if (nextIconBox) {
+                    nextIconBox.className = `w-12 h-12 rounded-xl bg-gradient-to-tr ${nextTarget.grad} text-slate-950 flex items-center justify-center text-xl shadow-lg shrink-0 font-black`;
+                    nextIconBox.innerHTML = `<i class="fa-solid ${nextTarget.icone}"></i>`;
+                }
             } else {
-                // All badges unlocked!
-                if (nextTitle) nextTitle.innerText = '🏆 TODAS AS INSÍGNIAS DESBLOQUEADAS!';
-                if (nextSub) nextSub.innerText = 'Você atingiu o nível supremo com mais de 10.000 questões resolvidas!';
-                if (nextProgText) nextProgText.innerText = `${totalQ.toLocaleString('pt-BR')} Qs Concluídas`;
-                if (nextPctText) nextPctText.innerText = '100%';
-                if (nextBar) nextBar.style.width = '100%';
+                if (nextTitle) nextTitle.innerText = "🏆 TODOS OS BROCHES DESBLOQUEADOS!";
+                if (nextSub) nextSub.innerText = "Você atingiu a marca lendária das 10.000 questões resolvidas!";
+                if (nextProgText) nextProgText.innerText = `${totalQ.toLocaleString('pt-BR')} Qs (100%)`;
+                if (nextPctText) nextPctText.innerText = "100%";
+                if (nextBar) nextBar.style.width = "100%";
             }
 
             // Render Badges Cards Grid
-            grid.innerHTML = INSIGNIAS_LIST.map(ins => {
-                const isUnlocked = totalQ >= ins.req;
-                const pct = Math.min(100, Math.round((totalQ / ins.req) * 100));
-                const missing = ins.req - totalQ;
+            if (grid) {
+                grid.innerHTML = INSIGNIAS_LIST.map(ins => {
+                    const isUnlocked = totalQ >= ins.req;
+                    const pct = Math.min(100, Math.round((totalQ / ins.req) * 100));
+                    const missing = ins.req - totalQ;
 
-                if (isUnlocked) {
-                    return `
-                        <div class="bg-slate-950 p-4 rounded-xl border ${ins.border} shadow-lg relative overflow-hidden flex flex-col justify-between space-y-3 group hover:border-amber-400 transition-all">
-                            <div class="flex items-start justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${ins.grad} text-slate-950 flex items-center justify-center text-lg shadow-md shrink-0 font-black">
-                                        <i class="fa-solid ${ins.icone}"></i>
+                    if (isUnlocked) {
+                        return `
+                            <div class="bg-slate-950 p-4 rounded-xl border ${ins.border} shadow-lg relative overflow-hidden flex flex-col justify-between space-y-3 group hover:scale-[1.02] transition duration-300">
+                                <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl"></div>
+                                <div class="flex items-center justify-between relative z-10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr ${ins.grad} text-slate-950 flex items-center justify-center text-xl font-black shadow-md shrink-0">
+                                            <i class="fa-solid ${ins.icone}"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider ${ins.textCol} block font-display">${ins.nivel}</span>
+                                            <h4 class="text-xs font-extrabold text-white font-display">${ins.nomeMetal}</h4>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <span class="text-[10px] font-black uppercase tracking-widest ${ins.textCol} font-display">${ins.nivel}</span>
-                                        <h4 class="text-xs font-extrabold text-white leading-tight font-display">${ins.titulo}</h4>
-                                    </div>
+                                    <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1 font-display">
+                                        <i class="fa-solid fa-check text-[10px]"></i> CONQUISTADO
+                                    </span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${ins.bgBadge} ${ins.textCol} shrink-0 tracking-wider">
-                                    <i class="fa-solid fa-circle-check"></i> CONQUISTADO
-                                </span>
-                            </div>
-                            <p class="text-[11px] text-slate-300 font-medium leading-relaxed">${ins.desc}</p>
-                            <div class="space-y-1 pt-1 border-t border-slate-800/80">
-                                <div class="flex justify-between text-[10px] text-slate-400 font-bold font-display">
-                                    <span>Requisito: ${ins.req.toLocaleString('pt-BR')} Qs</span>
-                                    <span class="${ins.textCol} font-extrabold">100% Concluído</span>
-                                </div>
-                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden shadow-inner">
-                                    <div class="bg-gradient-to-r ${ins.grad} h-full w-full"></div>
+                                <p class="text-[11px] text-slate-300 font-medium relative z-10">${ins.desc}</p>
+                                <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 font-mono relative z-10">
+                                    <span>Meta: ${ins.req.toLocaleString('pt-BR')} Questões</span>
+                                    <span class="text-emerald-400 font-bold">100% Concluído</span>
                                 </div>
                             </div>
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 relative overflow-hidden flex flex-col justify-between space-y-3 opacity-85 hover:opacity-100 transition-all">
-                            <div class="flex items-start justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-500 flex items-center justify-center text-lg border border-slate-700 shrink-0">
-                                        <i class="fa-solid fa-lock"></i>
+                        `;
+                    } else {
+                        return `
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 shadow relative overflow-hidden flex flex-col justify-between space-y-3 opacity-80 hover:opacity-100 transition duration-300">
+                                <div class="flex items-center justify-between relative z-10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 text-slate-500 flex items-center justify-center text-lg font-bold shrink-0">
+                                            <i class="fa-solid fa-lock"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-display">${ins.nivel}</span>
+                                            <h4 class="text-xs font-bold text-slate-300 font-display">${ins.nomeMetal}</h4>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 font-display">${ins.nivel}</span>
-                                        <h4 class="text-xs font-bold text-slate-300 leading-tight font-display">${ins.titulo}</h4>
+                                    <span class="bg-slate-900 text-slate-400 border border-slate-800 text-[9px] font-bold px-2 py-0.5 rounded-full font-display">
+                                        BLOQUEADO
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 font-medium relative z-10">${ins.desc}</p>
+                                <div class="space-y-1.5 pt-1 relative z-10">
+                                    <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                                        <span>Faltam ${missing.toLocaleString('pt-BR')} Qs</span>
+                                        <span>${pct}%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden border border-slate-800">
+                                        <div class="bg-gradient-to-r ${ins.grad} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                                     </div>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border border-slate-700 bg-slate-800 text-slate-400 shrink-0">
-                                    ${ins.req.toLocaleString('pt-BR')} Qs
-                                </span>
                             </div>
-                            <p class="text-[11px] text-slate-400 font-medium leading-relaxed">Faltam <strong class="text-amber-400 font-bold">${missing.toLocaleString('pt-BR')}</strong> questões para desbloquear este broche.</p>
-                            <div class="space-y-1 pt-1 border-t border-slate-800/80">
-                                <div class="flex justify-between text-[10px] text-slate-400 font-bold font-display">
-                                    <span>Progresso: ${totalQ.toLocaleString('pt-BR')} / ${ins.req.toLocaleString('pt-BR')}</span>
-                                    <span class="text-slate-400">${pct}%</span>
-                                </div>
-                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden shadow-inner">
-                                    <div class="bg-slate-600 h-full transition-all duration-300" style="width: ${pct}%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
-            }).join('');
+                        `;
+                    }
+                }).join('');
+            }
         }
-
-
-        
-        // Perfil Functions
-        let selectedAvatar = '🩺';
 
         function openPerfilModal() {
             const p = db.perfil || { nome: 'Estudante ENEM', curso: 'Medicina', universidade: 'SISU / ENEM', avatar: '🩺' };
@@ -2212,6 +2463,7 @@
 
             db.questoes.unshift({ id: Date.now(), data, materia, assunto, total, acertos });
             salvarDados();
+            showFloatingXP("+150 XP!", document.getElementById("formQuestoes"));
             renderQuestoes();
             renderDashboard();
             document.getElementById('formQuestoes').reset();
@@ -2225,6 +2477,7 @@
         function deletarQuestao(id) {
             db.questoes = db.questoes.filter(q => q.id !== id);
             salvarDados();
+            showFloatingXP("+150 XP!", document.getElementById("formQuestoes"));
             renderQuestoes();
             renderDashboard();
         }
@@ -2270,6 +2523,7 @@
 
             db.simulados.unshift({ id: Date.now(), nome, data, ling, hum, nat, mat });
             salvarDados();
+            showFloatingXP("+500 XP!", document.getElementById("formSimulados"));
             renderSimulados();
             renderDashboard();
             document.getElementById('formSimulados').reset();
@@ -2282,6 +2536,7 @@
         function deletarSimulado(id) {
             db.simulados = db.simulados.filter(s => s.id !== id);
             salvarDados();
+            showFloatingXP("+500 XP!", document.getElementById("formSimulados"));
             renderSimulados();
             renderDashboard();
         }
@@ -2356,6 +2611,7 @@
 
             db.redacoes.unshift({ id: Date.now(), tema, data, c1, c2, c3, c4, c5, notaFinal });
             salvarDados();
+            showFloatingXP("+300 XP!", document.getElementById("formRedacao"));
             renderRedacoes();
             renderDashboard();
             document.getElementById('formRedacao').reset();
@@ -2368,6 +2624,7 @@
         function deletarRedacao(id) {
             db.redacoes = db.redacoes.filter(r => r.id !== id);
             salvarDados();
+            showFloatingXP("+300 XP!", document.getElementById("formRedacao"));
             renderRedacoes();
             renderDashboard();
         }
